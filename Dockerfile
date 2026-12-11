@@ -18,7 +18,7 @@ COPY --chown=node:node --chmod=755 package*.json ./
 RUN npm install --ignore-scripts --allow-git=all
 COPY --chown=node:node --chmod=755 . .
 
-CMD [ "npm", "run", "dev" ]
+CMD [ "npm", "run", "server:watch:docker" ]
 
 ENV NODE_ENV=production
 

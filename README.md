@@ -71,6 +71,23 @@ If you need to modify mock responses or the upstream deployed environments are u
 
 The application will be available at http://localhost:3006.
 
+### Debugging
+
+To debug the application:
+
+```
+npm run docker:debug
+```
+
+This pauses the service on startup until a debugger attaches on `127.0.0.1:9262`. The Node inspector binds to localhost only (not network-exposed).
+
+**Node inspector security:** Host scripts (`server:watch`, `server:debug`) bind to `127.0.0.1`; Docker scripts (`server:watch:docker`, `server:debug:docker`) bind to `0.0.0.0` internally, but Docker Compose publishes the port on `127.0.0.1:9262` only.
+
+For remote debugging, use an SSH tunnel:
+```
+ssh -L 9229:127.0.0.1:9229 user@remote-host
+```
+
 ## Tests
 
 ### Running tests

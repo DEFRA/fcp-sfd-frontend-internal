@@ -22,11 +22,13 @@ Frontend service for the Single Front Door (SFD) on Defra's Future Farming and C
 Prefer running common workflows via VS Code tasks where available (for example Up Frontend internal, Test Frontend internal, Watch Test Frontend internal, Lint Frontend internal). If no task fits, use the explicit commands below.
 
 - `docker compose up` (or `npm run docker:dev`) — run the full stack (frontend internal + all dependencies)
-- `npm run docker:debug` — full stack with the Node debugger attached
+- `npm run docker:debug` — full stack with the Node debugger attached on localhost port 9262
 - `npm run docker:dal-local` — full stack against a local `fcp-dal-upstream-mock` checkout
 - `npm run docker:test` — **run the full test suite (see Testing)**
 - `npm run docker:test:watch` — full test suite in watch mode
 - `npm run lint` / `npm run lint:fix` — neostandard + stylelint / auto-fix (the one thing safe to run on the host)
+
+**Node inspector security:** The debugger binds to `127.0.0.1` only (not network-exposed). Host scripts (`server:watch`, `server:debug`) bind to localhost; Docker scripts (`server:watch:docker`, `server:debug:docker`) bind to `0.0.0.0` internally, but Docker Compose publishes the port on `127.0.0.1:9262` only. For remote debugging, use an SSH tunnel: `ssh -L 9229:127.0.0.1:9229 user@remote-host`.
 
 ## Architecture
 

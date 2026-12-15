@@ -87,6 +87,7 @@ Webpack bundles `src/client/` → `.public/`. Entry points: `src/client/javascri
 - **New route**: `src/routes/{domain}/{domain}-{field}-{change|check}-routes.js`, registered in `src/routes/routes.js`.
 - **New DAL query**: add generic GraphQL queries to `@defra/fcp-sfd-frontend-engine`, then import the engine export in the service and call `dalConnector.query(query, variables, email)`.
 - **Guarding a new fix route**: add the journey to `src/constants/journeys.js` and apply the matching `check*AndInterrupterJourney` pre-handler.
+- **Deploying a branch to test**: run the **Publish Hot Fix** workflow (`publish-hotfix.yml`) on the branch. It isn't a real hotfix. Before running it, the latest commit message must start with `Hotfix: `, so the commit and its version tag on `main` aren't mistaken for a prod release.
 
 ## References
 

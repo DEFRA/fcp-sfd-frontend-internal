@@ -55,7 +55,7 @@ Prefer running common workflows via VS Code tasks where available (for example U
 - **Search and overview**: `src/routes/search/` handles SBI/CRN lookup and changing the search criteria. The customer and business overview pages page their contents using `src/presenters/pagination-presenter.js` and `src/constants/pagination.js`.
 - **Address lookup**: postcode/address search via OS Places (`src/services/os-places/address-lookup-service.js`); a stub is used when `OS_PLACES_STUB=true`.
 - **Flash notifications**: one-shot confirmation banners shown after a successful change via `src/utils/notifications/flash-notification.js` (session-backed, cleared on read).
-- **Feature toggles**: boolean env vars via `src/config/feature-toggle.js` (convict) — `USE_DAL_TEST_EMAIL`, `PERSONAL_DETAILS_INTERRUPTER_ENABLED`, `BUSINESS_DETAILS_INTERRUPTER_ENABLED`, `USE_FEDERATED_CREDENTIALS`.
+- **Feature toggles**: boolean env vars via `src/config/feature-toggle.js` (convict) — `PERSONAL_DETAILS_INTERRUPTER_ENABLED`, `BUSINESS_DETAILS_INTERRUPTER_ENABLED`, `USE_FEDERATED_CREDENTIALS`.
 - **Config**: convict with strict validation, split across `src/config/` by concern (`server`, `entra`, `dal`, `redis`, `nunjucks`, `os-places`, `logger-options`, `navigation-items`, `feature-toggle`). Read with `config.get('path.to.value')`. See `.env.example`.
 - **Errors**: throw Boom errors in routes (`Boom.badRequest()`, `Boom.notFound()`). Two separate `onPreResponse` extensions handle them: one registered in `src/plugins/errors.js` (403 → `unauthorised`, 404 → `errors/page-not-found`, otherwise `errors/service-problem`), and another (`catchAll`) registered directly in `src/server.js` from `src/utils/errors.js`.
 

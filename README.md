@@ -173,17 +173,6 @@ npm run setup:husky
 
 Use synthetic identifiers only: CRNs from `9000000000` to `9999999999` and SBIs from `800000000` to `899999999`. If a flagged number isn't a CRN or SBI, such as a timestamp, add `sfd-id-check: allow` in a comment on the same line, or list it in `.sfd-id-check-allow`. See the [`sfd-id-check` README](https://github.com/DEFRA/fcp-sfd-core/tree/main/scripts/check-synthetic-ids) for details.
 
-## Deploying a branch to test before merging
-
-To try a branch in the test environment before it merges to `main`, we run the **Publish Hot Fix** workflow (`publish-hotfix.yml`) on that branch. This isn't a real hotfix. It reuses the CDP hotfix build to publish a patch version from the branch.
-
-The workflow tags the branch's latest commit with a new version. Once the branch merges, that commit and tag appear in the history on `main` and look like a normal release. To show they should be ignored and not released to prod, start the latest commit message with `Hotfix: ` before you run the workflow.
-
-1. Commit with a message that starts with `Hotfix: `, for example `Hotfix: deploy business name change to test`. If there's nothing new to commit, use `git commit --allow-empty -m "Hotfix: deploy to test"`.
-2. Push the branch.
-3. In GitHub, go to **Actions → Publish Hot Fix → Run workflow** and select your branch.
-4. Deploy the new version to test.
-
 ## Licence
 
 THIS INFORMATION IS LICENSED UNDER THE CONDITIONS OF THE OPEN GOVERNMENT LICENCE found at:

@@ -177,10 +177,11 @@ describe('businessFixListPresenter', () => {
 
       const result = businessFixListPresenter(data, null, sbi, errors)
 
-      expect(result.errors).toEqual([
-        { field: 'businessEmail', text: 'Enter the business email address' },
-        { field: 'businessName', text: 'Enter the business name' }
-      ])
+      expect(Object.keys(result.errors)).toEqual(['businessEmail', 'businessName'])
+      expect(result.errors).toEqual({
+        businessEmail: { text: 'Enter the business email address' },
+        businessName: { text: 'Enter the business name' }
+      })
     })
   })
 })

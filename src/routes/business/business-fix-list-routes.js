@@ -41,7 +41,7 @@ const postBusinessFixList = {
       const businessDetails = await fetchBusinessFixService(sbi, auth.credentials?.email, sessionData)
       const pageData = businessFixListPresenter(businessDetails, payload, sbi, errors)
 
-      return h.view('business/business-fix-list.njk', { ...pageData, errors }).code(constants.statusCodes.BAD_REQUEST).takeover()
+      return h.view('business/business-fix-list.njk', pageData).code(constants.statusCodes.BAD_REQUEST).takeover()
     }
 
     services.setFixSessionData(yar, sessionData, payload, 'businessDetailsValidation', 'businessFixUpdates')

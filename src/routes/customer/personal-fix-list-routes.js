@@ -41,7 +41,7 @@ const postPersonalFixList = {
       const personalDetails = await fetchPersonalFixService(crn, auth.credentials?.email, sessionData)
       const pageData = personalFixListPresenter(personalDetails, payload, crn, errors)
 
-      return h.view('personal/personal-fix-list.njk', { ...pageData, errors }).code(constants.statusCodes.BAD_REQUEST).takeover()
+      return h.view('personal/personal-fix-list.njk', pageData).code(constants.statusCodes.BAD_REQUEST).takeover()
     }
 
     services.setFixSessionData(yar, sessionData, payload, 'personalDetailsValidation', 'personalFixUpdates')

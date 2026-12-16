@@ -141,6 +141,7 @@ describe('personal fix list routes', () => {
       describe('and the validation fails', () => {
         let validationError
         let errors
+        let pageData
 
         beforeEach(() => {
           validationError = {
@@ -152,14 +153,21 @@ describe('personal fix list routes', () => {
             ]
           }
 
-          errors = [
-            { field: 'first', message: 'Enter your first name' }
-          ]
+          errors = {
+            first: { text: 'Enter your first name' }
+          }
+
+          pageData = {
+            page: 'data',
+            errors: {
+              first: { text: 'Enter your first name' }
+            }
+          }
 
           services.validateFixDetails.mockReturnValue({ error: validationError })
           utils.formatValidationErrors.mockReturnValue(errors)
           fetchPersonalFixService.mockResolvedValue({ some: 'data' })
-          personalFixListPresenter.mockReturnValue({ page: 'data', errors })
+          personalFixListPresenter.mockReturnValue(pageData)
         })
 
         test('it formats validation errors', async () => {
@@ -174,10 +182,11 @@ describe('personal fix list routes', () => {
           expect(fetchPersonalFixService).toHaveBeenCalledWith(crn, email, sessionData)
         })
 
-        test('it returns the page with the error summary banner, without redirecting', async () => {
+        test('it returns the page with the presenter\'s errors and the error summary banner, without redirecting', async () => {
           await postPersonalFixList.handler(request, h)
 
-          expect(h.view).toHaveBeenCalledWith('personal/personal-fix-list.njk', { page: 'data', errors })
+          expect(personalFixListPresenter).toHaveBeenCalledWith({ some: 'data' }, request.payload, crn, errors)
+          expect(h.view).toHaveBeenCalledWith('personal/personal-fix-list.njk', pageData)
           expect(responseStub.code).toHaveBeenCalledWith(constants.statusCodes.BAD_REQUEST)
           expect(responseStub.takeover).toHaveBeenCalled()
           expect(h.redirect).not.toHaveBeenCalled()

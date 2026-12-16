@@ -154,6 +154,7 @@ describe('business fix list routes', () => {
     describe('and the validation fails', () => {
       let validationError
       let errors
+      let pageData
 
       beforeEach(() => {
         validationError = {
@@ -165,14 +166,21 @@ describe('business fix list routes', () => {
           ]
         }
 
-        errors = [
-          { field: 'businessName', message: 'Enter the business name' }
-        ]
+        errors = {
+          businessName: { text: 'Enter the business name' }
+        }
+
+        pageData = {
+          page: 'data',
+          errors: {
+            businessName: { text: 'Enter the business name' }
+          }
+        }
 
         services.validateFixDetails.mockReturnValue({ error: validationError })
         utils.formatValidationErrors.mockReturnValue(errors)
         fetchBusinessFixService.mockResolvedValue({ some: 'data' })
-        businessFixListPresenter.mockReturnValue({ page: 'data', errors })
+        businessFixListPresenter.mockReturnValue(pageData)
       })
 
       test('it formats validation errors', async () => {
@@ -195,10 +203,11 @@ describe('business fix list routes', () => {
         expect(utils.formatValidationErrors).toHaveBeenCalledWith([])
       })
 
-      test('it returns the page with the error summary banner, without redirecting', async () => {
+      test('it returns the page with the presenter\'s errors and the error summary banner, without redirecting', async () => {
         await postBusinessFixList.handler(request, h)
 
-        expect(h.view).toHaveBeenCalledWith('business/business-fix-list.njk', { page: 'data', errors })
+        expect(businessFixListPresenter).toHaveBeenCalledWith({ some: 'data' }, request.payload, sbi, errors)
+        expect(h.view).toHaveBeenCalledWith('business/business-fix-list.njk', pageData)
         expect(responseStub.code).toHaveBeenCalledWith(constants.statusCodes.BAD_REQUEST)
         expect(responseStub.takeover).toHaveBeenCalled()
         expect(h.redirect).not.toHaveBeenCalled()

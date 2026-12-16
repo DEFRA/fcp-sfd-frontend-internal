@@ -14,9 +14,9 @@ import { SEARCH_CRN } from '../../constants/search-links.js'
  * @param {object} data - The customer data, including the ordered sections to fix and any pending changes held in the session
  * @param {object} [payload] - The form values submitted by the user, when the form is re-rendered after a validation failure
  * @param {string} crn - The Customer Reference Number
- * @param {object} [errors] - The validation errors to display, if any
+ * @param {object} [errors] - The validation errors to display, if any, keyed by field
  *
- * @returns {object} The page data for the view
+ * @returns {object} The page data for the view, with `errors` keyed by field in section order
  */
 const personalFixListPresenter = (data, payload, crn, errors = null) => {
   const { day, month, year } = formatDateOfBirth(data, payload)

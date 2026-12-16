@@ -243,22 +243,29 @@ describe('personalFixListPresenter', () => {
 
     beforeEach(() => {
       errors = {
-        first: { message: 'Enter your first name' },
-        year: { message: 'Enter a valid year' },
-        postcode: { message: 'Enter a postcode' },
-        personalEmail: { message: 'Enter an email address' }
+        personalEmail: { text: 'Enter an email address' },
+        postcode: { text: 'Enter a postcode' },
+        year: { text: 'Enter a valid year' },
+        first: { text: 'Enter your first name' }
       }
+    })
+
+    test('it returns null when there are no errors', () => {
+      const result = personalFixListPresenter(data, payload, crn, null)
+
+      expect(result.errors).toBeNull()
     })
 
     test('it sorts errors by section and field order', () => {
       const result = personalFixListPresenter(data, payload, crn, errors)
 
-      expect(result.errors).toEqual([
-        { field: 'first', message: 'Enter your first name' },
-        { field: 'year', message: 'Enter a valid year' },
-        { field: 'postcode', message: 'Enter a postcode' },
-        { field: 'personalEmail', message: 'Enter an email address' }
-      ])
+      expect(Object.keys(result.errors)).toEqual(['first', 'year', 'postcode', 'personalEmail'])
+      expect(result.errors).toEqual({
+        first: { text: 'Enter your first name' },
+        year: { text: 'Enter a valid year' },
+        postcode: { text: 'Enter a postcode' },
+        personalEmail: { text: 'Enter an email address' }
+      })
     })
   })
 })

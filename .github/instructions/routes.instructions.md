@@ -4,13 +4,15 @@ applyTo: "src/routes/**/*.js"
 
 # Route instructions
 
-- Destructure request properties at the start of a handler when they are used, and reference the destructured variables consistently rather than accessing the same properties through `request` inline:
+Routes are being moved to controllers one page at a time. `business-name-change-routes.js` and `business-name-check-routes.js` are the reference. Use the controller pattern for any route you add or change. Controller rules live in `controllers.instructions.md`.
 
-  ```js
-  const { params, yar, auth, payload } = request
-  const { sbi } = params
-  const email = auth.credentials?.email
-  ```
+## Route shape
 
-- Validate params via the pre-handlers (`validateCrn` / `validateSbi` in `src/routes/pre-handlers.js`); validate payloads via Joi schemas from the engine (`schemas.<domain>.<field>`), with a `failAction` that re-renders the view with formatted errors and a `BAD_REQUEST` status.
-- Keep handlers thin — fetch data and orchestrate via services, not inline in the route.
+- A route holds only `method`, `path`, `options.pre` (guards) and a top-level `handler` pointing at a controller function, for example `handler: businessNameChangeController.view`. It has no inline logic.
+- Validate params via the pre-handlers (`validateCrn` / `validateSbi` in `src/routes/pre-handlers.js`).
+- Do not use the `validate.payload` option. Payloads are validated in the submit service, so the `pre` guards always run first.
+
+## Routes not yet moved to controllers
+
+- These still have inline handlers. They validate payloads via Joi schemas from the engine (`schemas.<domain>.<field>`), with a `failAction` that re-renders the view with formatted errors and a `BAD_REQUEST` status.
+- Keep handlers thin: fetch data and orchestrate via services, not inline in the route.

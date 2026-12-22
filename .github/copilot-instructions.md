@@ -34,9 +34,12 @@ Prefer running common workflows via VS Code tasks where available (for example U
 
 ### Request lifecycle
 
-`Routes → Services → DAL connector → fcp-dal-api (GraphQL) → KITS upstream`
+`Routes → Controllers → Services → DAL connector → fcp-dal-api (GraphQL) → KITS upstream`
+
+Routes are being moved to controllers one page at a time (the business name change and check pages are the reference). Routes not yet moved still have inline handlers.
 
 - **Routes** (`src/routes/`): Hapi route definitions with GET/POST handlers, organised by domain (`search/`, `overview/`, `customer/`, `business/`, `auth/`, `footer/`, `errors/`) plus top-level health, index, signed-out and static-asset routes. All are collected in `src/routes/routes.js` and registered by the `router` plugin. Keep handlers thin — delegate to services.
+- **Controllers** (`src/controllers/`): one per page, deciding which view to render or where to redirect. The only layer that uses `h`. See `.github/instructions/controllers.instructions.md`.
 - **Services** (`src/services/`): Business logic. Fetch data, orchestrate mutations, manage session state. Grouped by domain (`business/`, `personal/`, `search/`, `overview/`, `os-places/`, `DAL/`) plus shared services at the root.
 - **DAL** (`src/dal/`): GraphQL connector singleton initialised at server startup. Queries live locally in `queries/` (including `queries/overview/`); there is **no local `mutations/` folder** — every mutation is imported from `@defra/fcp-sfd-frontend-engine`.
 - **Presenters** (`src/presenters/`): Transform data for view rendering, organised by domain. `base-presenter.js` holds shared formatting (addresses, phone numbers, back links); `pagination-presenter.js` and `signed-out-presenter.js` are internal-only.
@@ -84,7 +87,7 @@ Webpack bundles `src/client/` → `.public/`. Entry points: `src/client/javascri
 ## Common tasks
 
 - **New service**: `src/services/{domain}/<verb>-<domain>-<field>-service.js`.
-- **New route**: `src/routes/{domain}/{domain}-{field}-{change|check}-routes.js`, registered in `src/routes/routes.js`.
+- **New route**: `src/routes/{domain}/{domain}-{field}-{change|check}-routes.js`, registered in `src/routes/routes.js`, with its handler in `src/controllers/{domain}/{domain}-{field}-{change|check}-controller.js`.
 - **New DAL query**: add generic GraphQL queries to `@defra/fcp-sfd-frontend-engine`, then import the engine export in the service and call `dalConnector.query(query, variables, email)`.
 - **Guarding a new fix route**: add the journey to `src/constants/journeys.js` and apply the matching `check*AndInterrupterJourney` pre-handler.
 - **Deploying a branch to test**: run the **Publish Hot Fix** workflow (`publish-hotfix.yml`) on the branch. It isn't a real hotfix. Before running it, the latest commit message must start with `Hotfix: `, so the commit and its version tag on `main` aren't mistaken for a prod release.

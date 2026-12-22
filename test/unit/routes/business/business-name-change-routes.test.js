@@ -13,30 +13,22 @@ const [getBusinessNameChange, postBusinessNameChange] = businessNameChangeRoutes
 
 describe('business name change routes', () => {
   describe('GET /business/{sbi}/name-change', () => {
-    describe('when the SBI in the path needs checking', () => {
-      test('guards the route with the validateSbi pre-handler', () => {
-        expect(getBusinessNameChange.options.pre).toContain(validateSbi)
-      })
+    test('is guarded by validateSbi', () => {
+      expect(getBusinessNameChange.options.pre).toContain(validateSbi)
     })
 
-    describe('when the page is requested', () => {
-      test('is handled by the controller view', () => {
-        expect(getBusinessNameChange.handler).toBe(businessNameChangeController.view)
-      })
+    test('is handled by the controller view', () => {
+      expect(getBusinessNameChange.handler).toBe(businessNameChangeController.view)
     })
   })
 
   describe('POST /business/{sbi}/name-change', () => {
-    describe('when the SBI in the path needs checking', () => {
-      test('guards the route with the validateSbi pre-handler', () => {
-        expect(postBusinessNameChange.options.pre).toContain(validateSbi)
-      })
+    test('is guarded by validateSbi', () => {
+      expect(postBusinessNameChange.options.pre).toContain(validateSbi)
     })
 
-    describe('when the form is submitted', () => {
-      test('is handled by the controller submit', () => {
-        expect(postBusinessNameChange.handler).toBe(businessNameChangeController.submit)
-      })
+    test('is handled by the controller submit', () => {
+      expect(postBusinessNameChange.handler).toBe(businessNameChangeController.submit)
     })
   })
 })

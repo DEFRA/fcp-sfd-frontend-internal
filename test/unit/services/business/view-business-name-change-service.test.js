@@ -29,22 +29,16 @@ describe('viewBusinessNameChangeService', () => {
     businessNameChangePresenter.mockReturnValue(pageData)
   })
 
-  describe('when the page data is requested', () => {
-    describe('and the business details are fetched', () => {
-      test('includes any unsaved name change held in the session', async () => {
-        await viewBusinessNameChangeService(yar, '876543210', 'test.user@defra.gov.uk')
+  test('fetches the business details, including any unsaved name change held in the session', async () => {
+    await viewBusinessNameChangeService(yar, '876543210', 'test.user@defra.gov.uk')
 
-        expect(fetchBusinessChangeService).toHaveBeenCalledWith(yar, '876543210', 'test.user@defra.gov.uk', 'changeBusinessName')
-      })
-    })
+    expect(fetchBusinessChangeService).toHaveBeenCalledWith(yar, '876543210', 'test.user@defra.gov.uk', 'changeBusinessName')
+  })
 
-    describe('and the business details are presented', () => {
-      test('returns the presented page data', async () => {
-        const result = await viewBusinessNameChangeService(yar, '876543210', 'test.user@defra.gov.uk')
+  test('returns the presented page data', async () => {
+    const result = await viewBusinessNameChangeService(yar, '876543210', 'test.user@defra.gov.uk')
 
-        expect(businessNameChangePresenter).toHaveBeenCalledWith(businessDetails)
-        expect(result).toEqual(pageData)
-      })
-    })
+    expect(businessNameChangePresenter).toHaveBeenCalledWith(businessDetails)
+    expect(result).toEqual(pageData)
   })
 })

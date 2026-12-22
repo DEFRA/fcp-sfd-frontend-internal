@@ -37,31 +37,28 @@ describe('business name check controller', () => {
   })
 
   describe('view', () => {
-    describe('when the page is requested', () => {
-      describe('and the service returns the page data', () => {
-        test('renders the page with the page data from the service', async () => {
-          const pageData = { pageTitle: 'Check the business name is correct before submitting' }
-          viewBusinessNameCheckService.mockResolvedValue(pageData)
+    test('renders the business name check view with the page data from the service', async () => {
+      const pageData = { pageTitle: 'Check the business name is correct before submitting' }
+      viewBusinessNameCheckService.mockResolvedValue(pageData)
 
-          await businessNameCheckController.view(request, h)
+      await businessNameCheckController.view(request, h)
 
-          expect(viewBusinessNameCheckService).toHaveBeenCalledWith(request.yar, '876543210', 'test.user@defra.gov.uk')
-          expect(h.view).toHaveBeenCalledWith('business/business-name-check', pageData)
-        })
-      })
+      expect(viewBusinessNameCheckService).toHaveBeenCalledWith(request.yar, '876543210', 'test.user@defra.gov.uk')
+      expect(h.view).toHaveBeenCalledWith('business/business-name-check', pageData)
     })
   })
 
   describe('submit', () => {
-    describe('when the user confirms the name change', () => {
-      describe('and the name change is saved', () => {
-        test('saves the name change and redirects to the business details page', async () => {
-          await businessNameCheckController.submit(request, h)
+    test('saves the name change', async () => {
+      await businessNameCheckController.submit(request, h)
 
-          expect(updateBusinessNameChangeService).toHaveBeenCalledWith(request.yar, '876543210', 'test.user@defra.gov.uk')
-          expect(h.redirect).toHaveBeenCalledWith('/business/876543210/details')
-        })
-      })
+      expect(updateBusinessNameChangeService).toHaveBeenCalledWith(request.yar, '876543210', 'test.user@defra.gov.uk')
+    })
+
+    test('redirects to the business details page', async () => {
+      await businessNameCheckController.submit(request, h)
+
+      expect(h.redirect).toHaveBeenCalledWith('/business/876543210/details')
     })
 
     describe('when saving the name change fails', () => {
@@ -69,11 +66,10 @@ describe('business name check controller', () => {
         updateBusinessNameChangeService.mockRejectedValue(new Error('DAL error'))
       })
 
-      describe('and the error is thrown', () => {
-        test('throws the error so the error page is shown, and does not redirect', async () => {
-          await expect(businessNameCheckController.submit(request, h)).rejects.toThrow('DAL error')
-          expect(h.redirect).not.toHaveBeenCalled()
-        })
+      // The error is left to bubble up so the error-handling plugin shows the service problem page
+      test('throws the error and does not redirect', async () => {
+        await expect(businessNameCheckController.submit(request, h)).rejects.toThrow('DAL error')
+        expect(h.redirect).not.toHaveBeenCalled()
       })
     })
   })

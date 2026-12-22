@@ -37,9 +37,10 @@ describe('business name journey', () => {
     mockDalQuery.mockResolvedValue({ data: dalData })
   })
 
-  describe('when the user types a name with spaces around it', () => {
-    describe('and confirms it on the check page', () => {
-      test('shows the name on the check page, then saves the trimmed name to the DAL', async () => {
+  describe('POST /business/{sbi}/name-change → GET and POST /business/{sbi}/name-check', () => {
+    describe('when the name has spaces around it', () => {
+      // The checks on steps 1 and 2 make sure each page handed over to the next. The outcome under test is step 3.
+      test('saves the trimmed name to the DAL', async () => {
         // `server.inject()` is not a browser, so we carry the cookies from one request to the next ourselves
         const { crumbValue, cookie: firstCookies } = await getCrumb(server, changePath)
 

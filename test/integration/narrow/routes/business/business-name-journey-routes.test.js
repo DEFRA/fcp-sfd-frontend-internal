@@ -37,54 +37,56 @@ describe('business name journey', () => {
     mockDalQuery.mockResolvedValue({ data: dalData })
   })
 
-  describe('when the user types a name with spaces around it and confirms it', () => {
-    test('shows the name on the check page, then saves the trimmed name to the DAL', async () => {
-      // `server.inject()` is not a browser, so we carry the cookies from one request to the next ourselves
-      const { crumbValue, cookie: firstCookies } = await getCrumb(server, changePath)
+  describe('when the user types a name with spaces around it', () => {
+    describe('and confirms it on the check page', () => {
+      test('shows the name on the check page, then saves the trimmed name to the DAL', async () => {
+        // `server.inject()` is not a browser, so we carry the cookies from one request to the next ourselves
+        const { crumbValue, cookie: firstCookies } = await getCrumb(server, changePath)
 
-      // Step 1: submit the change page
-      const changeResponse = await server.inject({
-        method: 'POST',
-        url: changePath,
-        headers: { cookie: firstCookies },
-        auth: signedInAuth,
-        payload: { businessName: '  New Farm Ltd  ', crumb: crumbValue }
+        // Step 1: submit the change page
+        const changeResponse = await server.inject({
+          method: 'POST',
+          url: changePath,
+          headers: { cookie: firstCookies },
+          auth: signedInAuth,
+          payload: { businessName: '  New Farm Ltd  ', crumb: crumbValue }
+        })
+
+        expect(changeResponse.statusCode).toBe(HTTP_STATUS_FOUND)
+        expect(changeResponse.headers.location).toBe(checkPath)
+
+        // The first response is where the server creates the session cookie, so we must send it back from now on
+        const cookie = addCookies(firstCookies, changeResponse)
+
+        // Step 2: the check page shows the name, already trimmed
+        const checkResponse = await server.inject({ url: checkPath, headers: { cookie }, auth: signedInAuth })
+
+        expect(checkResponse.statusCode).toBe(HTTP_STATUS_OK)
+        expect(checkResponse.payload).toContain('New Farm Ltd')
+        expect(checkResponse.payload).not.toContain('  New Farm Ltd  ')
+
+        // Step 3: confirm. `mockClear` forgets the DAL reads so far, so we can look only at what confirming does
+        mockDalQuery.mockClear()
+
+        const confirmResponse = await server.inject({
+          method: 'POST',
+          url: checkPath,
+          headers: { cookie },
+          auth: signedInAuth,
+          payload: { crumb: crumbValue }
+        })
+
+        expect(confirmResponse.statusCode).toBe(HTTP_STATUS_FOUND)
+        expect(confirmResponse.headers.location).toBe(`/business/${sbi}/details`)
+
+        // The DAL write. The name must be the trimmed one, and the caseworker's email must be sent
+        // so the DAL knows who made the change.
+        expect(mockDalQuery).toHaveBeenCalledWith(
+          expect.stringContaining('mutation'),
+          { input: { name: 'New Farm Ltd', sbi } },
+          'test.user@defra.gov.uk'
+        )
       })
-
-      expect(changeResponse.statusCode).toBe(HTTP_STATUS_FOUND)
-      expect(changeResponse.headers.location).toBe(checkPath)
-
-      // The first response is where the server creates the session cookie, so we must send it back from now on
-      const cookie = addCookies(firstCookies, changeResponse)
-
-      // Step 2: the check page shows the name, already trimmed
-      const checkResponse = await server.inject({ url: checkPath, headers: { cookie }, auth: signedInAuth })
-
-      expect(checkResponse.statusCode).toBe(HTTP_STATUS_OK)
-      expect(checkResponse.payload).toContain('New Farm Ltd')
-      expect(checkResponse.payload).not.toContain('  New Farm Ltd  ')
-
-      // Step 3: confirm. `mockClear` forgets the DAL reads so far, so we can look only at what confirming does
-      mockDalQuery.mockClear()
-
-      const confirmResponse = await server.inject({
-        method: 'POST',
-        url: checkPath,
-        headers: { cookie },
-        auth: signedInAuth,
-        payload: { crumb: crumbValue }
-      })
-
-      expect(confirmResponse.statusCode).toBe(HTTP_STATUS_FOUND)
-      expect(confirmResponse.headers.location).toBe(`/business/${sbi}/details`)
-
-      // The DAL write. The name must be the trimmed one, and the caseworker's email must be sent
-      // so the DAL knows who made the change.
-      expect(mockDalQuery).toHaveBeenCalledWith(
-        expect.stringContaining('mutation'),
-        { input: { name: 'New Farm Ltd', sbi } },
-        'test.user@defra.gov.uk'
-      )
     })
   })
 })

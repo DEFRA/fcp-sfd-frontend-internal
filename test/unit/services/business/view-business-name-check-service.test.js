@@ -29,11 +29,15 @@ describe('viewBusinessNameCheckService', () => {
     businessNameCheckPresenter.mockReturnValue(pageData)
   })
 
-  test('fetches the pending name change and returns the presented page data', async () => {
-    const result = await viewBusinessNameCheckService(yar, '876543210', 'test.user@defra.gov.uk')
+  describe('when the page data is requested', () => {
+    describe('and the user has a pending name change', () => {
+      test('fetches the pending name change and returns the presented page data', async () => {
+        const result = await viewBusinessNameCheckService(yar, '876543210', 'test.user@defra.gov.uk')
 
-    expect(fetchBusinessChangeService).toHaveBeenCalledWith(yar, '876543210', 'test.user@defra.gov.uk', 'changeBusinessName')
-    expect(businessNameCheckPresenter).toHaveBeenCalledWith(businessNameChange)
-    expect(result).toEqual(pageData)
+        expect(fetchBusinessChangeService).toHaveBeenCalledWith(yar, '876543210', 'test.user@defra.gov.uk', 'changeBusinessName')
+        expect(businessNameCheckPresenter).toHaveBeenCalledWith(businessNameChange)
+        expect(result).toEqual(pageData)
+      })
+    })
   })
 })

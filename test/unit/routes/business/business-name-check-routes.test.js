@@ -12,22 +12,30 @@ const [getBusinessNameCheck, postBusinessNameCheck] = businessNameCheckRoutes
 
 describe('business name check routes', () => {
   describe('GET /business/{sbi}/name-check', () => {
-    test('guards the route with the validateSbi pre-handler', () => {
-      expect(getBusinessNameCheck.options.pre).toContain(validateSbi)
+    describe('when the SBI in the path needs checking', () => {
+      test('guards the route with the validateSbi pre-handler', () => {
+        expect(getBusinessNameCheck.options.pre).toContain(validateSbi)
+      })
     })
 
-    test('is handled by the controller view', () => {
-      expect(getBusinessNameCheck.handler).toBe(businessNameCheckController.view)
+    describe('when the page is requested', () => {
+      test('is handled by the controller view', () => {
+        expect(getBusinessNameCheck.handler).toBe(businessNameCheckController.view)
+      })
     })
   })
 
   describe('POST /business/{sbi}/name-check', () => {
-    test('guards the route with the validateSbi pre-handler', () => {
-      expect(postBusinessNameCheck.options.pre).toContain(validateSbi)
+    describe('when the SBI in the path needs checking', () => {
+      test('guards the route with the validateSbi pre-handler', () => {
+        expect(postBusinessNameCheck.options.pre).toContain(validateSbi)
+      })
     })
 
-    test('is handled by the controller submit', () => {
-      expect(postBusinessNameCheck.handler).toBe(businessNameCheckController.submit)
+    describe('when the form is submitted', () => {
+      test('is handled by the controller submit', () => {
+        expect(postBusinessNameCheck.handler).toBe(businessNameCheckController.submit)
+      })
     })
   })
 })

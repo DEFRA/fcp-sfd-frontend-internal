@@ -45,24 +45,32 @@ describe('business name change controller', () => {
   })
 
   describe('view', () => {
-    test('renders the page with the page data from the service', async () => {
-      const pageData = { pageTitle: 'What is the business name?' }
-      viewBusinessNameChangeService.mockResolvedValue(pageData)
+    describe('when the page is requested', () => {
+      describe('and the service returns the page data', () => {
+        test('renders the page with the page data from the service', async () => {
+          const pageData = { pageTitle: 'What is the business name?' }
+          viewBusinessNameChangeService.mockResolvedValue(pageData)
 
-      await businessNameChangeController.view(request, h)
+          await businessNameChangeController.view(request, h)
 
-      expect(viewBusinessNameChangeService).toHaveBeenCalledWith(request.yar, '876543210', 'test.user@defra.gov.uk')
-      expect(h.view).toHaveBeenCalledWith('business/business-name-change', pageData)
+          expect(viewBusinessNameChangeService).toHaveBeenCalledWith(request.yar, '876543210', 'test.user@defra.gov.uk')
+          expect(h.view).toHaveBeenCalledWith('business/business-name-change', pageData)
+        })
+      })
     })
   })
 
   describe('submit', () => {
-    test('passes the submitted payload to the service', async () => {
-      submitBusinessNameChangeService.mockResolvedValue({})
+    describe('when the form is submitted', () => {
+      describe('and the payload is passed on', () => {
+        test('passes the submitted payload to the service', async () => {
+          submitBusinessNameChangeService.mockResolvedValue({})
 
-      await businessNameChangeController.submit(request, h)
+          await businessNameChangeController.submit(request, h)
 
-      expect(submitBusinessNameChangeService).toHaveBeenCalledWith(request.yar, '876543210', 'test.user@defra.gov.uk', request.payload)
+          expect(submitBusinessNameChangeService).toHaveBeenCalledWith(request.yar, '876543210', 'test.user@defra.gov.uk', request.payload)
+        })
+      })
     })
 
     describe('when the service returns no errors', () => {
@@ -70,11 +78,13 @@ describe('business name change controller', () => {
         submitBusinessNameChangeService.mockResolvedValue({})
       })
 
-      test('redirects to the check page', async () => {
-        await businessNameChangeController.submit(request, h)
+      describe('and the name is valid', () => {
+        test('redirects to the check page', async () => {
+          await businessNameChangeController.submit(request, h)
 
-        expect(h.redirect).toHaveBeenCalledWith('/business/876543210/name-check')
-        expect(h.view).not.toHaveBeenCalled()
+          expect(h.redirect).toHaveBeenCalledWith('/business/876543210/name-check')
+          expect(h.view).not.toHaveBeenCalled()
+        })
       })
     })
 
@@ -88,12 +98,14 @@ describe('business name change controller', () => {
         submitBusinessNameChangeService.mockResolvedValue(pageData)
       })
 
-      test('renders the page again with a 400 status', async () => {
-        await businessNameChangeController.submit(request, h)
+      describe('and the name is not valid', () => {
+        test('renders the page again with a 400 status', async () => {
+          await businessNameChangeController.submit(request, h)
 
-        expect(h.view).toHaveBeenCalledWith('business/business-name-change', pageData)
-        expect(code).toHaveBeenCalledWith(constants.statusCodes.BAD_REQUEST)
-        expect(h.redirect).not.toHaveBeenCalled()
+          expect(h.view).toHaveBeenCalledWith('business/business-name-change', pageData)
+          expect(code).toHaveBeenCalledWith(constants.statusCodes.BAD_REQUEST)
+          expect(h.redirect).not.toHaveBeenCalled()
+        })
       })
     })
   })

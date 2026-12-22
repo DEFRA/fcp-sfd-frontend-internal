@@ -12,6 +12,11 @@ const [getBusinessNameCheck, postBusinessNameCheck] = businessNameCheckRoutes
 
 describe('business name check routes', () => {
   describe('GET /business/{sbi}/name-check', () => {
+    test('has the correct method and path', () => {
+      expect(getBusinessNameCheck.method).toBe('GET')
+      expect(getBusinessNameCheck.path).toBe('/business/{sbi}/name-check')
+    })
+
     test('is guarded by validateSbi', () => {
       expect(getBusinessNameCheck.options.pre).toContain(validateSbi)
     })
@@ -22,6 +27,11 @@ describe('business name check routes', () => {
   })
 
   describe('POST /business/{sbi}/name-check', () => {
+    test('has the correct method and path', () => {
+      expect(postBusinessNameCheck.method).toBe('POST')
+      expect(postBusinessNameCheck.path).toBe('/business/{sbi}/name-check')
+    })
+
     test('is guarded by validateSbi', () => {
       expect(postBusinessNameCheck.options.pre).toContain(validateSbi)
     })

@@ -13,6 +13,11 @@ const [getBusinessNameChange, postBusinessNameChange] = businessNameChangeRoutes
 
 describe('business name change routes', () => {
   describe('GET /business/{sbi}/name-change', () => {
+    test('has the correct method and path', () => {
+      expect(getBusinessNameChange.method).toBe('GET')
+      expect(getBusinessNameChange.path).toBe('/business/{sbi}/name-change')
+    })
+
     test('is guarded by validateSbi', () => {
       expect(getBusinessNameChange.options.pre).toContain(validateSbi)
     })
@@ -23,6 +28,11 @@ describe('business name change routes', () => {
   })
 
   describe('POST /business/{sbi}/name-change', () => {
+    test('has the correct method and path', () => {
+      expect(postBusinessNameChange.method).toBe('POST')
+      expect(postBusinessNameChange.path).toBe('/business/{sbi}/name-change')
+    })
+
     test('is guarded by validateSbi', () => {
       expect(postBusinessNameChange.options.pre).toContain(validateSbi)
     })

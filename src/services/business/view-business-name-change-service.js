@@ -19,6 +19,7 @@ import { businessNameChangePresenter } from '../../presenters/business/business-
  */
 export const viewBusinessNameChangeService = async (yar, sbi, email) => {
   const businessDetails = await fetchBusinessChangeService(yar, sbi, email, 'changeBusinessName')
+  const pageData = businessNameChangePresenter(businessDetails)
 
-  return businessNameChangePresenter(businessDetails)
+  return pageData
 }

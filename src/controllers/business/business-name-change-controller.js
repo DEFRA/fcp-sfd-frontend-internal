@@ -18,21 +18,6 @@ import { constants } from '@defra/fcp-sfd-frontend-engine'
 import { viewBusinessNameChangeService } from '../../services/business/view-business-name-change-service.js'
 import { submitBusinessNameChangeService } from '../../services/business/submit-business-name-change-service.js'
 
-const submit = async (request, h) => {
-  const { params, yar, auth, payload } = request
-  const { sbi } = params
-  const email = auth.credentials?.email
-
-  const pageData = await submitBusinessNameChangeService(yar, sbi, email, payload)
-
-  // This is a normal handler, not a `failAction`, so `takeover()` is not needed to end the request
-  if (pageData.errors) {
-    return h.view('business/business-name-change', pageData).code(constants.statusCodes.BAD_REQUEST)
-  }
-
-  return h.redirect(`/business/${sbi}/name-check`)
-}
-
 const view = async (request, h) => {
   const { params, yar, auth } = request
   const { sbi } = params
@@ -43,7 +28,21 @@ const view = async (request, h) => {
   return h.view('business/business-name-change', pageData)
 }
 
+const submit = async (request, h) => {
+  const { params, yar, auth, payload } = request
+  const { sbi } = params
+  const email = auth.credentials?.email
+
+  const pageData = await submitBusinessNameChangeService(yar, sbi, email, payload)
+
+  if (pageData.errors) {
+    return h.view('business/business-name-change', pageData).code(constants.statusCodes.BAD_REQUEST)
+  }
+
+  return h.redirect(`/business/${sbi}/name-check`)
+}
+
 export const businessNameChangeController = {
-  submit,
-  view
+  view,
+  submit
 }

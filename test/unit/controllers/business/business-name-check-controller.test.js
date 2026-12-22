@@ -3,7 +3,7 @@ import { describe, test, expect, beforeEach, vi } from 'vitest'
 
 // Things we need to mock
 import { viewBusinessNameCheckService } from '../../../../src/services/business/view-business-name-check-service.js'
-import { submitBusinessNameCheckService } from '../../../../src/services/business/submit-business-name-check-service.js'
+import { updateBusinessNameChangeService } from '../../../../src/services/business/update-business-name-change-service.js'
 
 // Thing under test
 import { businessNameCheckController } from '../../../../src/controllers/business/business-name-check-controller.js'
@@ -13,8 +13,8 @@ vi.mock('../../../../src/services/business/view-business-name-check-service.js',
   viewBusinessNameCheckService: vi.fn()
 }))
 
-vi.mock('../../../../src/services/business/submit-business-name-check-service.js', () => ({
-  submitBusinessNameCheckService: vi.fn()
+vi.mock('../../../../src/services/business/update-business-name-change-service.js', () => ({
+  updateBusinessNameChangeService: vi.fn()
 }))
 
 describe('business name check controller', () => {
@@ -58,7 +58,7 @@ describe('business name check controller', () => {
         test('saves the name change and redirects to the business details page', async () => {
           await businessNameCheckController.submit(request, h)
 
-          expect(submitBusinessNameCheckService).toHaveBeenCalledWith(request.yar, '876543210', 'test.user@defra.gov.uk')
+          expect(updateBusinessNameChangeService).toHaveBeenCalledWith(request.yar, '876543210', 'test.user@defra.gov.uk')
           expect(h.redirect).toHaveBeenCalledWith('/business/876543210/details')
         })
       })
@@ -66,7 +66,7 @@ describe('business name check controller', () => {
 
     describe('when saving the name change fails', () => {
       beforeEach(() => {
-        submitBusinessNameCheckService.mockRejectedValue(new Error('DAL error'))
+        updateBusinessNameChangeService.mockRejectedValue(new Error('DAL error'))
       })
 
       describe('and the error is thrown', () => {

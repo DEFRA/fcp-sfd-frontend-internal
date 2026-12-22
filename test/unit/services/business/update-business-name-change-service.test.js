@@ -29,9 +29,9 @@ vi.mock('../../../../src/utils/notifications/flash-notification.js', () => ({
 }))
 
 // Thing under test
-const { submitBusinessNameCheckService } = await import('../../../../src/services/business/submit-business-name-check-service.js')
+const { updateBusinessNameChangeService } = await import('../../../../src/services/business/update-business-name-change-service.js')
 
-describe('submitBusinessNameCheckService', () => {
+describe('updateBusinessNameChangeService', () => {
   let yar
   let sbi
   let email
@@ -53,13 +53,13 @@ describe('submitBusinessNameCheckService', () => {
   })
 
   test('fetches the pending business name change from session', async () => {
-    await submitBusinessNameCheckService(yar, sbi, email)
+    await updateBusinessNameChangeService(yar, sbi, email)
 
     expect(mockFetchBusinessChangeService).toHaveBeenCalledWith(yar, sbi, email, 'changeBusinessName')
   })
 
   test('persists the updated name via the DAL', async () => {
-    await submitBusinessNameCheckService(yar, sbi, email)
+    await updateBusinessNameChangeService(yar, sbi, email)
 
     expect(mockUpdateDalService).toHaveBeenCalledWith(
       'update-business-name-mutation',
@@ -69,13 +69,13 @@ describe('submitBusinessNameCheckService', () => {
   })
 
   test('clears the cached business details from session', async () => {
-    await submitBusinessNameCheckService(yar, sbi, email)
+    await updateBusinessNameChangeService(yar, sbi, email)
 
     expect(yar.clear).toHaveBeenCalledWith('businessDetailsUpdate')
   })
 
   test('displays a success flash notification', async () => {
-    await submitBusinessNameCheckService(yar, sbi, email)
+    await updateBusinessNameChangeService(yar, sbi, email)
 
     expect(mockFlashNotification).toHaveBeenCalledWith(yar, 'Success', 'You have updated your business name')
   })
@@ -86,7 +86,7 @@ describe('submitBusinessNameCheckService', () => {
     })
 
     test('returns early without calling the DAL, clearing session or notifying', async () => {
-      await submitBusinessNameCheckService(yar, sbi, email)
+      await updateBusinessNameChangeService(yar, sbi, email)
 
       expect(mockUpdateDalService).not.toHaveBeenCalled()
       expect(yar.clear).not.toHaveBeenCalled()
@@ -100,7 +100,7 @@ describe('submitBusinessNameCheckService', () => {
     })
 
     test('propagates the error without clearing session or notifying', async () => {
-      await expect(submitBusinessNameCheckService(yar, sbi, email)).rejects.toThrow('DAL unavailable')
+      await expect(updateBusinessNameChangeService(yar, sbi, email)).rejects.toThrow('DAL unavailable')
 
       expect(yar.clear).not.toHaveBeenCalled()
       expect(mockFlashNotification).not.toHaveBeenCalled()

@@ -61,7 +61,7 @@ describe('business name check route', () => {
     })
 
     // The user has not typed a new name in this test (the session is empty), so there is nothing to save.
-    // The submit service stops early, but the user must still be sent back to the details page.
+    // The update service stops early, but the user must still be sent back to the details page.
     // The full "type a name, check it, save it" journey is in `business-name-journey-routes.test.js`.
     describe('when the request has a valid crumb', () => {
       describe('and there is no pending name change', () => {

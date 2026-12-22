@@ -17,7 +17,7 @@ describe('when the legal status requires a company registration number', () => {
   test.each([
     ['Community interest company', '102102'],
     ['Private limited company', '102109']
-  ])('shows the company registration number for %s', (_, legalStatusCode) => {
+  ])('it shows the company registration number for %s', (_, legalStatusCode) => {
     data.legalStatusCode = Number(legalStatusCode)
 
     const result = businessDetailsPresenter(data)
@@ -32,7 +32,7 @@ Do:
 ```js
 describe('when the legal status requires a company registration number', () => {
   describe('and the legal status is "Community interest company"', () => {
-    test('shows the company registration number', () => {
+    test('it shows the company registration number', () => {
       data.legalStatusCode = 102102
 
       const result = businessDetailsPresenter(data)
@@ -42,7 +42,7 @@ describe('when the legal status requires a company registration number', () => {
   })
 
   describe('and the legal status is "Private limited company"', () => {
-    test('shows the company registration number', () => {
+    test('it shows the company registration number', () => {
       data.legalStatusCode = 102109
 
       const result = businessDetailsPresenter(data)
@@ -59,7 +59,7 @@ describe('when the legal status requires a company registration number', () => {
 - In route tests, the next level is the method and path, for example `GET /business/{sbi}/name-change`. In controller tests, it's the function, for example `view` or `submit`.
 - Only add a `when…` or `and…` `describe()` for a real condition that changes the outcome, for example `when the business name is empty`. Put tests for the normal case straight under the route or function. Don't add a `describe()` that restates the action or the test, such as `when the page is requested` or `and the payload is passed on`.
 - A condition can hold more than one `test()` when it has more than one outcome.
-- Name each `test()` after one outcome, in the present tense, for example `redirects to the check page`. Don't start with `should` or `it`, and don't chain outcomes with `then`: split them into separate tests.
+- Name each `test()` after one outcome, for example `redirects to the check page`. Don't chain outcomes with `then`: split them into separate tests.
 
 Don't:
 
@@ -73,7 +73,7 @@ describe('submit', () => {
 
   describe('when the service returns no errors', () => {
     describe('and the name is valid', () => {
-      test('should save the name and then redirect to the check page', async () => { ... })
+      test('saves the name and then redirects to the check page', async () => { ... })
     })
   })
 })

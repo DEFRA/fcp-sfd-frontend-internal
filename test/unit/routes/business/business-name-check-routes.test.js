@@ -12,7 +12,7 @@ const [getBusinessNameCheck, postBusinessNameCheck] = businessNameCheckRoutes
 
 describe('business name check routes', () => {
   describe('GET /business/{sbi}/name-check', () => {
-    test('has the correct method and path', () => {
+    test('should have the correct method and path configured', () => {
       expect(getBusinessNameCheck.method).toBe('GET')
       expect(getBusinessNameCheck.path).toBe('/business/{sbi}/name-check')
     })
@@ -27,7 +27,7 @@ describe('business name check routes', () => {
   })
 
   describe('POST /business/{sbi}/name-check', () => {
-    test('has the correct method and path', () => {
+    test('should have the correct method and path configured', () => {
       expect(postBusinessNameCheck.method).toBe('POST')
       expect(postBusinessNameCheck.path).toBe('/business/{sbi}/name-check')
     })

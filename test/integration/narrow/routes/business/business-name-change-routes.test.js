@@ -1,8 +1,10 @@
 import { constants } from 'node:http2'
-import { vi, beforeAll, afterAll, describe, test, expect } from 'vitest'
-import { SCOPE } from '../../../../../src/constants/scope/business-details.js'
+import { beforeAll, beforeEach, afterAll, describe, test, expect } from 'vitest'
 import { SEARCH_SBI } from '../../../../../src/constants/search-links.js'
 import '../../../../mocks/setup-server-mocks.js'
+// Importing this file fakes the DAL connector (see the comments inside it for why and how)
+import { getCrumb, mockDalQuery, signedInAuth } from '../../../../mocks/setup-dal-connector-mock.js'
+import { dalData } from '../../../../mocks/mock-business-details.js'
 
 const {
   HTTP_STATUS_OK,
@@ -11,34 +13,16 @@ const {
   HTTP_STATUS_FORBIDDEN
 } = constants
 
-vi.mock('../../../../../src/services/business/fetch-business-change-service.js', () => ({
-  fetchBusinessChangeService: vi.fn()
-}))
-
-const { fetchBusinessChangeService } = await import('../../../../../src/services/business/fetch-business-change-service.js')
+// `createServer` is imported after the mocks above so the server is built with the fake DAL connector
 const { createServer } = await import('../../../../../src/server.js')
 
 describe('business name change route', () => {
-  const sbi = '106705779'
+  // This SBI matches the fake DAL response (`dalData`), so the page can show the business it "found"
+  const sbi = dalData.business.sbi
   const path = `/business/${sbi}/name-change`
-  const auth = {
-    strategy: 'session',
-    credentials: {
-      sessionId: 'session-id',
-      scope: SCOPE
-    }
-  }
   let server
 
   beforeAll(async () => {
-    vi.clearAllMocks()
-
-    fetchBusinessChangeService.mockResolvedValue({
-      sbi,
-      businessName: 'Herberts Lawn Mowing',
-      email: null
-    })
-
     server = await createServer()
     await server.initialize()
   })
@@ -49,23 +33,33 @@ describe('business name change route', () => {
     }
   })
 
-  // The crumb (CSRF) cookie is issued on a GET and must be echoed back on the POST.
-  const getCrumb = async () => {
-    const response = await server.inject({ url: path, auth })
-
-    const setCookies = [].concat(response.headers['set-cookie'] ?? [])
-    const crumbCookie = setCookies.find((cookie) => cookie.startsWith('crumb='))
-    const crumbValue = crumbCookie.split(';')[0].split('=')[1]
-
-    return { crumbValue, cookie: `crumb=${crumbValue}` }
-  }
+  beforeEach(() => {
+    // Clear what earlier tests recorded, then make the fake DAL answer every call with the same business.
+    // Our real fetch service, mapper and presenter then turn that raw response into page data.
+    mockDalQuery.mockReset()
+    mockDalQuery.mockResolvedValue({ data: dalData })
+  })
 
   describe('GET /business/{sbi}/name-change', () => {
     test('returns 200 and renders the business name change view when authenticated', async () => {
-      const response = await server.inject({ url: path, auth })
+      const response = await server.inject({ url: path, auth: signedInAuth })
 
       expect(response.statusCode).toBe(HTTP_STATUS_OK)
       expect(response.request.response.source.template).toBe('business/business-name-change')
+    })
+
+    // Proves the whole chain works: DAL response -> engine mapper -> presenter -> template.
+    // A mocked service could never catch a mismatch between those pieces.
+    test('shows the business name returned by the DAL in the form', async () => {
+      const response = await server.inject({ url: path, auth: signedInAuth })
+
+      expect(response.payload).toContain('HENLEY, RE')
+    })
+
+    test('asks the DAL for this business, sending the signed-in caseworker email', async () => {
+      await server.inject({ url: path, auth: signedInAuth })
+
+      expect(mockDalQuery).toHaveBeenCalledWith(expect.any(String), { sbi }, 'test.user@defra.gov.uk')
     })
   })
 
@@ -75,7 +69,7 @@ describe('business name change route', () => {
         method: 'POST',
         url: path,
         payload: { businessName: 'New Farm Ltd' },
-        auth
+        auth: signedInAuth
       })
 
       expect(response.statusCode).toBe(HTTP_STATUS_FORBIDDEN)
@@ -83,13 +77,13 @@ describe('business name change route', () => {
 
     describe('when the business name is valid', () => {
       test('redirects to the check page', async () => {
-        const { crumbValue, cookie } = await getCrumb()
+        const { crumbValue, cookie } = await getCrumb(server, path)
 
         const response = await server.inject({
           method: 'POST',
           url: path,
           headers: { cookie },
-          auth,
+          auth: signedInAuth,
           payload: { businessName: 'New Farm Ltd', crumb: crumbValue }
         })
 
@@ -102,13 +96,13 @@ describe('business name change route', () => {
     // the page would render without its title, the user's input or the inline error.
     describe('when the business name is empty', () => {
       test('renders the page again with a 400 status, the page title and the inline error', async () => {
-        const { crumbValue, cookie } = await getCrumb()
+        const { crumbValue, cookie } = await getCrumb(server, path)
 
         const response = await server.inject({
           method: 'POST',
           url: path,
           headers: { cookie },
-          auth,
+          auth: signedInAuth,
           payload: { businessName: '', crumb: crumbValue }
         })
 
@@ -121,17 +115,17 @@ describe('business name change route', () => {
       })
     })
 
-    // Payload validation now happens in the service, after the `pre` handlers. Before this change, Hapi checked
-    // the payload first and its `failAction` rendered the page without `validateSbi` ever running.
+    // Payload validation happens in the service, after the `pre` handlers. Before the controller refactor, Hapi
+    // checked the payload first and its `failAction` rendered the page without `validateSbi` ever running.
     describe('when both the SBI and the business name are invalid', () => {
       test('the validateSbi guard runs first and redirects to the SBI search', async () => {
-        const { crumbValue, cookie } = await getCrumb()
+        const { crumbValue, cookie } = await getCrumb(server, path)
 
         const response = await server.inject({
           method: 'POST',
           url: '/business/not-an-sbi/name-change',
           headers: { cookie },
-          auth,
+          auth: signedInAuth,
           payload: { businessName: '', crumb: crumbValue }
         })
 

@@ -6,7 +6,7 @@
  * Clears the cached business details data from the session
  * Displays a success flash notification to the user
  *
- * @module updateBusinessNameChangeService
+ * @module submitBusinessNameCheckService
  */
 
 import { mutations, utils, constants } from '@defra/fcp-sfd-frontend-engine'
@@ -24,7 +24,7 @@ import { flashNotification } from '../../utils/notifications/flash-notification.
  *
  * @returns {Promise<void>}
  */
-const updateBusinessNameChangeService = async (yar, sbi, email) => {
+const submitBusinessNameCheckService = async (yar, sbi, email) => {
   const businessDetails = await fetchBusinessChangeService(yar, sbi, email, 'changeBusinessName')
 
   if (!businessDetails.changeBusinessName) {
@@ -41,5 +41,5 @@ const updateBusinessNameChangeService = async (yar, sbi, email) => {
 }
 
 export {
-  updateBusinessNameChangeService
+  submitBusinessNameCheckService
 }

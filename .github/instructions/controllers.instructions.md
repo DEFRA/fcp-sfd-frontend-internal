@@ -28,7 +28,7 @@ Pass only these plain values to services, never `request` or `h`.
 ## Services the controller calls
 
 - Each page has `view-{domain}-{field}-{change|check}-service.js` and `submit-{domain}-{field}-{change|check}-service.js` in `src/services/{domain}/`. They take plain inputs (`yar`, `sbi`/`crn`, `email`, `payload`) and return page data. They are the layer that calls presenters.
-- Where an existing service already does everything `submit` needs (for example `updateBusinessNameChangeService`), call it directly rather than wrapping it.
+- Where a page's existing `update-…` service already does the whole job of `submit` (for example `updateBusinessNameChangeService`), do not wrap it in a new service. Rename it to `submit-{domain}-{field}-{change|check}-service.js` (for example `submitBusinessNameCheckService`) when you convert the page, so `submit` always calls a `submit-…` service.
 
 ## Validation
 

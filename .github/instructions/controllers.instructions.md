@@ -27,8 +27,11 @@ Pass only these plain values to services, never `request` or `h`.
 
 ## Services the controller calls
 
-- Each page has `view-{domain}-{field}-{change|check}-service.js` and `submit-{domain}-{field}-{change|check}-service.js` in `src/services/{domain}/`. They take plain inputs (`yar`, `sbi`/`crn`, `email`, `payload`) and return page data. They are the layer that calls presenters.
-- Where an existing service already does everything `submit` needs (for example `updateBusinessNameChangeService`), call it directly rather than wrapping it.
+- Each page has a `view-{domain}-{field}-{change|check}-service.js` that takes plain inputs (`yar`, `sbi`/`crn`, `email`) and returns page data. It is the layer that calls presenters.
+- The `submit` service depends on the page:
+  - **Change pages** (a form the user fills in) call `submit-{domain}-{field}-change-service.js`. It validates the payload and saves it to the session. Nothing is sent to the DAL.
+  - **Check pages** (the user confirms) call the existing `update-{domain}-{field}-change-service.js`. It sends the change to the DAL, clears the session and shows the success banner. Do not rename it or wrap it in a `submit-…` service.
+- So the verb tells you what happens to the data: `submit-…` saves to the session and `update-…` writes to the DAL. This keeps the internal service's names the same as the external service's.
 
 ## Validation
 

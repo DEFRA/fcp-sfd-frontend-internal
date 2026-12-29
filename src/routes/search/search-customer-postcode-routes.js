@@ -7,6 +7,7 @@ import {
 } from '../../schemas/search/customer-postcode-search-schema.js'
 import { fetchCustomerPostcodeSearchService } from '../../services/search/fetch-customer-postcode-search-service.js'
 import { searchCustomerPostcodePresenter } from '../../presenters/search/search-customer-postcode-presenter.js'
+import { CUSTOMER_SEARCH_PAGE_SIZE } from '../../constants/pagination.js'
 
 const getSearchCustomerPostcode = {
   method: 'GET',
@@ -29,6 +30,14 @@ const getSearchCustomerPostcode = {
 
     const email = auth.credentials?.email
     const searchResults = await fetchCustomerPostcodeSearchService(postcode, page, email)
+
+    // A page past the end (for example from an edited URL) goes to the last page, as the overview pages do
+    const lastPage = Math.ceil(searchResults.totalResults / CUSTOMER_SEARCH_PAGE_SIZE)
+
+    if (page > lastPage && lastPage > 0) {
+      return h.redirect(`${SEARCH_CUSTOMER_POSTCODE}?postcode=${encodeURIComponent(postcode)}&page=${lastPage}`)
+    }
+
     const pageData = searchCustomerPostcodePresenter(searchResults, postcode, page)
 
     return h.view(SEARCH_CUSTOMER_POSTCODE_VIEW, pageData)

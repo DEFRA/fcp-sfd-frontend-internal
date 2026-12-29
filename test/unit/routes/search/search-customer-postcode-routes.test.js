@@ -119,6 +119,20 @@ describe('search customer postcode routes', () => {
         expect(h.view).toHaveBeenCalledWith('search/search-customer-postcode', pageData)
       })
     })
+
+    describe('when the page in the query is past the last page of results', () => {
+      beforeEach(() => {
+        request.query = { postcode: 'BD23 5QJ', page: 999 }
+        fetchCustomerPostcodeSearchService.mockResolvedValue({ customers: [], totalResults: 17 })
+      })
+
+      test('it redirects to the last page of results', async () => {
+        await getSearchCustomerPostcode.handler(request, h)
+
+        expect(h.redirect).toHaveBeenCalledWith('/search-customer-postcode?postcode=BD23%205QJ&page=2')
+        expect(searchCustomerPostcodePresenter).not.toHaveBeenCalled()
+      })
+    })
   })
 
   describe('POST /search-customer-postcode', () => {

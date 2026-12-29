@@ -44,6 +44,7 @@ import { businessOverviewRoutes } from './overview/business-routes.js'
 import { customerOverviewRoutes } from './overview/customer-routes.js'
 import { changeSearchCriteriaRoutes } from './search/change-search-criteria-routes.js'
 import { searchCrnRoutes } from './search/search-crn-routes.js'
+import { searchCustomerPostcodeRoutes } from './search/search-customer-postcode-routes.js'
 import { searchSbiRoutes } from './search/search-sbi-routes.js'
 import { signedOut } from './signed-out-routes.js'
 import { staticAssetRoutes } from './static-assets-routes.js'
@@ -95,6 +96,7 @@ export const routes = [
   ...personalPhoneNumbersChangeRoutes,
   ...personalPhoneNumbersCheckRoutes,
   ...searchCrnRoutes,
+  ...searchCustomerPostcodeRoutes,
   ...searchSbiRoutes,
   signedOut,
   ...staticAssetRoutes

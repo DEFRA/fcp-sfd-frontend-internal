@@ -115,5 +115,18 @@ describe('change search criteria routes', () => {
         expect(h.view).not.toHaveBeenCalled()
       })
     })
+
+    describe('when Customer postcode is selected', () => {
+      beforeEach(() => {
+        request.payload = { searchCriteria: 'customer-postcode' }
+      })
+
+      test('it redirects to /search-customer-postcode', async () => {
+        await postChangeSearchCriteria.options.handler(request, h)
+
+        expect(h.redirect).toHaveBeenCalledWith('/search-customer-postcode')
+        expect(h.view).not.toHaveBeenCalled()
+      })
+    })
   })
 })

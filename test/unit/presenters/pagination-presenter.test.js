@@ -2378,4 +2378,52 @@ describe('Paginator Presenter', () => {
       })
     })
   })
+
+  describe('when a page size is given', () => {
+    const pageSize = 10
+
+    describe('and the records fit on one page', () => {
+      beforeEach(() => {
+        numberOfRecords = 10
+        selectedPage = 1
+        currentAmount = 10
+      })
+
+      test('returns no pagination component', () => {
+        const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, {}, pageSize)
+
+        expect(result.numberOfPages).toEqual(1)
+        expect(result.component).toBeUndefined()
+      })
+    })
+
+    describe('and the records need more than one page', () => {
+      beforeEach(() => {
+        numberOfRecords = 25
+        selectedPage = 2
+        currentAmount = 10
+      })
+
+      test('returns the number of pages, range and links using that page size', () => {
+        const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, {}, pageSize)
+
+        expect(result).toMatchObject({
+          currentPageNumber: 2,
+          numberOfPages: 3,
+          showingMessage: 'Showing 11 to 20 of 25 businesses',
+          startItem: 11,
+          endItem: 20,
+          component: {
+            items: [
+              { href: '/search-sbi?page=1', current: false },
+              { href: '/search-sbi?page=2', current: true },
+              { href: '/search-sbi?page=3', current: false }
+            ],
+            previous: { href: '/search-sbi?page=1' },
+            next: { href: '/search-sbi?page=3' }
+          }
+        })
+      })
+    })
+  })
 })

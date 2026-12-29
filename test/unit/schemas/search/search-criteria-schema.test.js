@@ -30,6 +30,15 @@ describe('search criteria schema', () => {
       expect(error).toBeUndefined()
       expect(value).toEqual(payload)
     })
+
+    test('it confirms "customer-postcode" is valid', () => {
+      payload.searchCriteria = 'customer-postcode'
+
+      const { error, value } = schema.validate(payload, { abortEarly: false })
+
+      expect(error).toBeUndefined()
+      expect(value).toEqual(payload)
+    })
   })
 
   describe('when invalid data is provided', () => {

@@ -8,7 +8,7 @@ const SIMPLE_PAGINATOR = 'simple'
 const COMPLEX_START_PAGINATOR = 'start'
 const COMPLEX_MIDDLE_PAGINATOR = 'middle'
 const COMPLEX_END_PAGINATOR = 'end'
-const PAGE_SIZE = 20
+const DEFAULT_PAGE_SIZE = 20
 
 /**
  * This takes the information provided (number of records and selected page number) and uses it to generate the data
@@ -105,18 +105,19 @@ const PAGE_SIZE = 20
  * is different to the 'default' page size because the last page may have fewer items than the default page size.
  * @param {string} message - A label appended to the end of the 'Showing x of y' string (e.g. "businesses", "results").
  * @param {object} queryArgs - the current query arguments to be added to the pagination links
+ * @param {number} [pageSize=20] - the number of records shown on each page
  *
  * @returns {object} if no pagination is needed just the `numberOfPages` is returned else a `component:` property is
  * also included that can be directly passed to the `govukPagination()` in the view.
  */
-const paginationPresenter = (numberOfRecords, pageNumber, path, numberOfShownItems, message, queryArgs = {}) => {
+const paginationPresenter = (numberOfRecords, pageNumber, path, numberOfShownItems, message, queryArgs = {}, pageSize = DEFAULT_PAGE_SIZE) => {
   // Round up the number of pages to the nearest whole number as we can't have a fraction of a page
-  const numberOfPages = Math.ceil(numberOfRecords / PAGE_SIZE)
+  const numberOfPages = Math.ceil(numberOfRecords / pageSize)
   const builtQueryString = buildQueryString(queryArgs)
 
   const currentPageNumber = pageNumber ? Number(pageNumber) : 1
-  const { startItem, endItem, paginationTotal } = showingRange(numberOfRecords, numberOfShownItems, currentPageNumber)
-  const showingMessage = showingXofY(numberOfRecords, numberOfShownItems, message, currentPageNumber)
+  const { startItem, endItem, paginationTotal } = showingRange(numberOfRecords, numberOfShownItems, currentPageNumber, pageSize)
+  const showingMessage = showingXofY(numberOfRecords, numberOfShownItems, message, currentPageNumber, pageSize)
 
   if (numberOfPages < 2) {
     return { currentPageNumber, numberOfPages, showingMessage, startItem, endItem, paginationTotal }
@@ -352,13 +353,14 @@ const item = (pageNumber, currentPageNumber, path, queryString) => {
  * @param {number} currentAmount - the number of items shown on the current page
  * @param {string} message - a label to append (e.g. "results", "businesses", "communications")
  * @param {number} currentPageNumber - the currently selected page number
+ * @param {number} pageSize - the number of records shown on each page
  *
  * @returns {string} human-readable pagination summary
  */
-const showingXofY = (paginationTotal, currentAmount, message, currentPageNumber) => {
+const showingXofY = (paginationTotal, currentAmount, message, currentPageNumber, pageSize) => {
   // If there's more than one page, show the range
-  if (paginationTotal > PAGE_SIZE) {
-    const startItem = ((currentPageNumber - 1) * PAGE_SIZE) + 1
+  if (paginationTotal > pageSize) {
+    const startItem = ((currentPageNumber - 1) * pageSize) + 1
     const endItem = startItem + currentAmount - 1
 
     return `Showing ${startItem} to ${endItem} of ${paginationTotal} ${message}`
@@ -372,15 +374,16 @@ const showingXofY = (paginationTotal, currentAmount, message, currentPageNumber)
  * Calculates the start and end item numbers for the current page
  *
  * Used to determine which items (by number) are being displayed on the current page.
- * Example: If page 2 is selected and PAGE_SIZE is 20, startItem would be 21.
+ * Example: If page 2 is selected and the page size is 20, startItem would be 21.
  *
  * @param {number} paginationTotal - the total number of records across all pages
  * @param {number} currentAmount - the number of items shown on the current page
  * @param {number} currentPageNumber - the currently selected page number
+ * @param {number} pageSize - the number of records shown on each page
  *
  * @returns {object} object with startItem, endItem, and paginationTotal for display
  */
-const showingRange = (paginationTotal, currentAmount, currentPageNumber) => {
+const showingRange = (paginationTotal, currentAmount, currentPageNumber, pageSize) => {
   // If there are no records, return all zeros
   if (paginationTotal === 0) {
     return {
@@ -391,7 +394,7 @@ const showingRange = (paginationTotal, currentAmount, currentPageNumber) => {
   }
 
   // Calculate which items are shown on this page
-  const startItem = ((currentPageNumber - 1) * PAGE_SIZE) + 1
+  const startItem = ((currentPageNumber - 1) * pageSize) + 1
   const endItem = startItem + currentAmount - 1
 
   return {

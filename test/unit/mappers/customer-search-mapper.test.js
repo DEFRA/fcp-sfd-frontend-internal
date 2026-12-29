@@ -12,7 +12,7 @@ describe('customerSearchMapper', () => {
       customerSearch: {
         results: [
           {
-            crn: '1100000001',
+            crn: '9876543211',
             fullName: 'Alan Smith',
             address: {
               line1: 'Ivy Lodge Farm',
@@ -34,7 +34,7 @@ describe('customerSearchMapper', () => {
 
       expect(result.customers).toEqual([
         {
-          crn: '1100000001',
+          crn: '9876543211',
           customerName: 'Alan Smith',
           address: expect.objectContaining({
             manual: expect.objectContaining({ line1: 'Ivy Lodge Farm', line2: 'Lesser Lane' }),

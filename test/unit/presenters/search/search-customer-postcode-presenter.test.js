@@ -47,7 +47,7 @@ describe('searchCustomerPostcodePresenter', () => {
 
   describe('when there is 1 result', () => {
     beforeEach(() => {
-      data = { customers: [buildCustomer('1100000001', 'Alan Smith')], totalResults: 1 }
+      data = { customers: [buildCustomer('9876543211', 'Alan Smith')], totalResults: 1 }
     })
 
     test('it shows "1 result" for the postcode', () => {
@@ -62,8 +62,8 @@ describe('searchCustomerPostcodePresenter', () => {
       expect(result.customers).toEqual([
         {
           customerName: 'Alan Smith',
-          crn: '1100000001',
-          link: '/customer/1100000001',
+          crn: '9876543211',
+          link: '/customer/9876543211',
           address: 'Ivy Lodge Farm, Lesser Lane, LEEDS, United Kingdom',
           postcode: 'BD23 5QJ'
         }
@@ -75,7 +75,7 @@ describe('searchCustomerPostcodePresenter', () => {
     beforeEach(() => {
       const customers = []
       for (let i = 0; i < 10; i++) {
-        customers.push(buildCustomer(`110000001${i}`, `Customer ${i}`))
+        customers.push(buildCustomer(`${9876543220 + i}`, `Customer ${i}`))
       }
 
       data = { customers, totalResults: 21 }

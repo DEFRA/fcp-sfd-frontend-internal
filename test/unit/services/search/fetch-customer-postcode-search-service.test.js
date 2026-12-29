@@ -31,7 +31,7 @@ describe('fetchCustomerPostcodeSearchService', () => {
 
   describe('when the DAL returns data', () => {
     const dalData = { customerSearch: { results: [], pageInfo: { totalElements: 0 } } }
-    const mappedData = { customers: [{ crn: '1100000001' }], totalResults: 1 }
+    const mappedData = { customers: [{ crn: '9876543211' }], totalResults: 1 }
 
     beforeEach(() => {
       mockDalConnector.query.mockResolvedValue({ data: dalData, statusCode: 200 })

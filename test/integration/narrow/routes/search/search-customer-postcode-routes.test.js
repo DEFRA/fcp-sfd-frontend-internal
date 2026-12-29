@@ -17,7 +17,7 @@ const buildDalResponse = (names, totalElements) => ({
   data: {
     customerSearch: {
       results: names.map((fullName, index) => ({
-        crn: `110000000${index}`,
+        crn: `${9876543210 + index}`,
         fullName,
         address: { line1: 'Ivy Lodge Farm', city: 'LEEDS', postalCode: 'BD23 5QJ' }
       })),
@@ -63,7 +63,7 @@ describe('search customer postcode routes', () => {
         expect(response.payload).toMatch(/<title>\s*Search by customer postcode \| Farm and Land Service\s*<\/title>/)
         expect(response.payload).toContain('<meta name="description" content="Search for a customer by customer postcode.">')
         expect(response.payload).toContain('12 results for &quot;bd23 5qj&quot;')
-        expect(response.payload).toContain('href="/customer/1100000000"')
+        expect(response.payload).toContain('href="/customer/9876543210"')
         expect(response.payload).toContain('Amy Roberts')
         expect(response.payload).toContain('href="/search-customer-postcode?page=2&amp;postcode=bd23+5qj"')
         expect(mockDalConnector.query).toHaveBeenCalledWith(

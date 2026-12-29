@@ -103,7 +103,7 @@ describe('search customer postcode routes', () => {
 
     describe('when a postcode is in the query', () => {
       const searchResults = { customers: [], totalResults: 0 }
-      const pageData = { resultText: '0 results for "CH7 9EW"' }
+      const pageData = { resultText: '0 results for "CH7 9EW"', pagination: { numberOfPages: 0 } }
 
       beforeEach(() => {
         request.query = { postcode: 'CH7 9EW', page: 2 }
@@ -124,13 +124,14 @@ describe('search customer postcode routes', () => {
       beforeEach(() => {
         request.query = { postcode: 'BD23 5QJ', page: 999 }
         fetchCustomerPostcodeSearchService.mockResolvedValue({ customers: [], totalResults: 17 })
+        searchCustomerPostcodePresenter.mockReturnValue({ pagination: { numberOfPages: 2 } })
       })
 
       test('it redirects to the last page of results', async () => {
         await getSearchCustomerPostcode.handler(request, h)
 
         expect(h.redirect).toHaveBeenCalledWith('/search-customer-postcode?postcode=BD23%205QJ&page=2')
-        expect(searchCustomerPostcodePresenter).not.toHaveBeenCalled()
+        expect(h.view).not.toHaveBeenCalled()
       })
     })
   })

@@ -53,6 +53,7 @@ describe('Error: page title prefix (layout.njk)', () => {
 
       expect(response.statusCode).toBe(HTTP_STATUS_BAD_REQUEST)
       expect(title).toBe('Error: Search by single business identifier (SBI) | Farm and Land Service')
+      expect(response.payload).toMatch(/<h1 class="govuk-label-wrapper">\s*<label[^>]*>\s*Search by single business identifier \(SBI\)\s*<\/label>/)
     })
   })
 

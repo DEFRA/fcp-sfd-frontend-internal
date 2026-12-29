@@ -60,6 +60,8 @@ describe('search customer postcode routes', () => {
         })
 
         expect(response.statusCode).toBe(HTTP_STATUS_OK)
+        expect(response.payload).toMatch(/<title>\s*Search by customer postcode \| Farm and Land Service\s*<\/title>/)
+        expect(response.payload).toContain('<meta name="description" content="Search for a customer by customer postcode.">')
         expect(response.payload).toContain('12 results for &quot;bd23 5qj&quot;')
         expect(response.payload).toContain('href="/customer/1100000000"')
         expect(response.payload).toContain('Amy Roberts')
@@ -134,6 +136,7 @@ describe('search customer postcode routes', () => {
 
         expect(response.statusCode).toBe(HTTP_STATUS_BAD_REQUEST)
         expect(response.payload).toContain('Postcode must be 5 characters or more')
+        expect(response.payload).toMatch(/<title>\s*Error: Search by customer postcode \| Farm and Land Service\s*<\/title>/)
         expect(mockDalConnector.query).not.toHaveBeenCalled()
       })
     })

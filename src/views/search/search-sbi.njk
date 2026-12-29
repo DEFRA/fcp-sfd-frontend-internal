@@ -5,6 +5,9 @@
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 {% from "common/navigation/back-sign-out-link.njk" import appBackSignOutLink with context %}
 
+{% set pageTitle = "Search by single business identifier (SBI)" %}
+{% set metaDescription = "Search for a business by single business identifier (SBI)." %}
+
 {% block beforeContent %}
   {{ appBackSignOutLink() }}
 {% endblock %}

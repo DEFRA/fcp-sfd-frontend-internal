@@ -6,6 +6,9 @@
 {% from "govuk/components/pagination/macro.njk" import govukPagination %}
 {% from "common/navigation/back-sign-out-link.njk" import appBackSignOutLink with context %}
 
+{% set pageTitle = "Search by customer postcode" %}
+{% set metaDescription = "Search for a customer by customer postcode." %}
+
 {% block beforeContent %}
   {{ appBackSignOutLink() }}
 {% endblock %}

@@ -32,5 +32,6 @@ export const customerPostcodeSearchPayloadSchema = Joi.object({
 
 export const customerPostcodeSearchQuerySchema = Joi.object({
   postcode,
-  page: Joi.number().integer().min(1).default(1)
+  // As on the overview pages, a page that isn't a whole number of 1 or more shows the first page rather than an error
+  page: Joi.number().integer().min(1).default(1).failover(1)
 })

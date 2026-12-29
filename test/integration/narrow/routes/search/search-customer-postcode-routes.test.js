@@ -92,6 +92,40 @@ describe('search customer postcode routes', () => {
       })
     })
 
+    describe('when the page is 0', () => {
+      beforeEach(() => {
+        mockDalConnector.query.mockResolvedValue(buildDalResponse(['Alan Smith', 'Amy Roberts'], 12))
+      })
+
+      test('it shows page 1 of the results', async () => {
+        const response = await server.inject({
+          url: '/search-customer-postcode?postcode=bd23%205qj&page=0',
+          auth: { strategy: 'session', credentials }
+        })
+
+        expect(response.statusCode).toBe(HTTP_STATUS_OK)
+        expect(response.payload).toContain('Alan Smith')
+        expect(mockDalConnector.query.mock.calls[0][1].pagination).toEqual({ page: 1, perPage: 10 })
+      })
+    })
+
+    describe('when the page is not a number', () => {
+      beforeEach(() => {
+        mockDalConnector.query.mockResolvedValue(buildDalResponse(['Alan Smith', 'Amy Roberts'], 12))
+      })
+
+      test('it shows page 1 of the results', async () => {
+        const response = await server.inject({
+          url: '/search-customer-postcode?postcode=bd23%205qj&page=abc',
+          auth: { strategy: 'session', credentials }
+        })
+
+        expect(response.statusCode).toBe(HTTP_STATUS_OK)
+        expect(response.payload).toContain('Alan Smith')
+        expect(mockDalConnector.query.mock.calls[0][1].pagination).toEqual({ page: 1, perPage: 10 })
+      })
+    })
+
     describe('when KITS rejects the postcode', () => {
       beforeEach(() => {
         mockDalConnector.query.mockResolvedValue({

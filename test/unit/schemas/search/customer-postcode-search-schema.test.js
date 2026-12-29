@@ -97,11 +97,29 @@ describe('customer postcode search schema', () => {
       })
     })
 
-    describe('when the page is less than 1', () => {
-      test('it fails validation', () => {
-        const { error } = customerPostcodeSearchQuerySchema.validate({ postcode: 'CH7 9EW', page: '0' })
+    describe('when the page is 0', () => {
+      test('it uses page 1', () => {
+        const { error, value } = customerPostcodeSearchQuerySchema.validate({ postcode: 'CH7 9EW', page: '0' })
 
-        expect(error.details[0].path).toEqual(['page'])
+        expect(error).toBeUndefined()
+        expect(value.page).toEqual(1)
+      })
+    })
+
+    describe('when the page is not a number', () => {
+      test('it uses page 1', () => {
+        const { error, value } = customerPostcodeSearchQuerySchema.validate({ postcode: 'CH7 9EW', page: 'abc' })
+
+        expect(error).toBeUndefined()
+        expect(value.page).toEqual(1)
+      })
+    })
+
+    describe('when the page is invalid and the postcode is too short', () => {
+      test('it still fails validation on the postcode', () => {
+        const { error } = customerPostcodeSearchQuerySchema.validate({ postcode: 'CH7', page: 'abc' })
+
+        expect(error.details[0].path).toEqual(['postcode'])
       })
     })
   })

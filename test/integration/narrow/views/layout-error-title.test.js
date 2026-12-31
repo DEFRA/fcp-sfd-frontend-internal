@@ -52,7 +52,8 @@ describe('Error: page title prefix (layout.njk)', () => {
       const title = response.payload.match(/<title>([\s\S]*?)<\/title>/)[1].trim()
 
       expect(response.statusCode).toBe(HTTP_STATUS_BAD_REQUEST)
-      expect(title.startsWith('Error: ')).toBe(true)
+      expect(title).toBe('Error: Search by single business identifier (SBI) | Farm and Land Service')
+      expect(response.payload).toMatch(/<h1 class="govuk-label-wrapper">\s*<label[^>]*>\s*Search by single business identifier \(SBI\)\s*<\/label>/)
     })
   })
 
@@ -67,7 +68,7 @@ describe('Error: page title prefix (layout.njk)', () => {
       const title = response.payload.match(/<title>([\s\S]*?)<\/title>/)[1].trim()
 
       expect(response.statusCode).toBe(HTTP_STATUS_OK)
-      expect(title.startsWith('Error: ')).toBe(false)
+      expect(title).toBe('Search by single business identifier (SBI) | Farm and Land Service')
     })
   })
 })

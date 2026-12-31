@@ -27,7 +27,7 @@ const customerOverviewPresenter = (data, page) => {
   const pagedBusinesses = paginateBusinesses(sortedBusinesses, currentPage)
   const routeURL = `/customer/${data?.crn}`
 
-  const pagination = paginationPresenter(totalBusinesses, currentPage, routeURL, pagedBusinesses.length, 'businesses')
+  const pagination = paginationPresenter(totalBusinesses, currentPage, routeURL, pagedBusinesses.length, 'businesses', PAGE_SIZE)
 
   return {
     customerName: data?.customerName || '',

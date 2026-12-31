@@ -26,7 +26,7 @@ const businessOverviewPresenter = (data, page) => {
   const pagedCustomers = paginateCustomers(sortedCustomers, currentPage)
   const routeURL = `/business/${data?.sbi}`
 
-  const pagination = paginationPresenter(totalCustomers, currentPage, routeURL, pagedCustomers.length, 'customers')
+  const pagination = paginationPresenter(totalCustomers, currentPage, routeURL, pagedCustomers.length, 'customers', PAGE_SIZE)
 
   return {
     pageTitle: 'Business overview',

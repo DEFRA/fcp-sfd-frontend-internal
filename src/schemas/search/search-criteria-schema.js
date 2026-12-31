@@ -1,12 +1,12 @@
 /**
- * Validates the search selector so only SBI or CRN values reach the search flow.
+ * Validates the search selector so only supported search types reach the search flow.
  *
  * @module searchCriteriaSchema
  */
 
 import Joi from 'joi'
 
-const VALID_VALUES = ['sbi', 'crn']
+const VALID_VALUES = ['sbi', 'crn', 'customer-postcode']
 const ERROR_MESSAGE = 'Select what you want to search by'
 
 export const searchCriteriaSchema = Joi.object({

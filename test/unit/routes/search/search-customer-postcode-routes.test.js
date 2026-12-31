@@ -130,7 +130,7 @@ describe('search customer postcode routes', () => {
       test('it redirects to the last page of results', async () => {
         await getSearchCustomerPostcode.handler(request, h)
 
-        expect(h.redirect).toHaveBeenCalledWith('/search-customer-postcode?postcode=BD23%205QJ&page=2')
+        expect(h.redirect).toHaveBeenCalledWith('/search-customer-postcode?postcode=BD23+5QJ&page=2')
         expect(h.view).not.toHaveBeenCalled()
       })
     })

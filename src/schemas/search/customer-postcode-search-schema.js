@@ -1,8 +1,18 @@
 /**
- * Validates the customer postcode search. Spaces are ignored when checking the length, so "M1 1AA" and "m11aa" both
- * pass. The DAL ignores case and spaces, so the postcode is passed on as the user typed it (trimmed).
+ * Joi schemas for the "search for a customer by postcode" page.
  *
- * An empty postcode is allowed so an empty search can clear the results.
+ * - `customerPostcodeSearchPayloadSchema` checks the form when it is submitted (POST).
+ * - `customerPostcodeSearchQuerySchema` checks the URL query string (GET), which also has the results page number.
+ *
+ * Postcode rules:
+ * - Spaces at the start and end are removed.
+ * - It must have at least 5 characters, not counting spaces. For example "M1 1AA" and "m11aa" are both fine, but
+ *   "M1 1A" is too short.
+ * - It can be empty. An empty search clears the results.
+ * - The format is not checked, so this does not prove it is a real postcode. It only stops very short searches.
+ *
+ * We do not change the case or remove the spaces in the middle. The DAL ignores both, so we send the postcode as it
+ * was typed (with the spaces at each end removed).
  *
  * @module customerPostcodeSearchSchema
  */

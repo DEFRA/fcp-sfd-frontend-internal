@@ -13,6 +13,7 @@ const getSearchCustomerPostcode = {
   path: SEARCH_CUSTOMER_POSTCODE,
   options: {
     validate: {
+      // The schema will trim the postcode whitespace
       query: customerPostcodeSearchQuerySchema,
       failAction: (_request, h) => h.view(SEARCH_CUSTOMER_POSTCODE_VIEW).code(constants.statusCodes.BAD_REQUEST).takeover()
     }
@@ -33,9 +34,11 @@ const getSearchCustomerPostcode = {
     const pageData = searchCustomerPostcodePresenter(searchResults, postcode, page)
     const { numberOfPages } = pageData.pagination
 
-    // A page past the end (for example from an edited URL) goes to the last page, as the overview pages do
+    // A page past the end (for example from an edited URL) redirects to the last page.
     if (page > numberOfPages && numberOfPages > 0) {
-      return h.redirect(`${SEARCH_CUSTOMER_POSTCODE}?postcode=${encodeURIComponent(postcode)}&page=${numberOfPages}`)
+      const lastPageQuery = new URLSearchParams({ postcode, page: numberOfPages })
+
+      return h.redirect(`${SEARCH_CUSTOMER_POSTCODE}?${lastPageQuery}`)
     }
 
     return h.view(SEARCH_CUSTOMER_POSTCODE_VIEW, pageData)
@@ -49,17 +52,15 @@ const postSearchCustomerPostcode = {
     validate: {
       payload: customerPostcodeSearchPayloadSchema,
       failAction: (request, h, err) => {
-        const { payload } = request
         const errors = utils.formatValidationErrors(err.details || [])
-        const pageData = { ...payload, errors, showClear: true, clearSearchLink: SEARCH_CUSTOMER_POSTCODE }
+        const pageData = { ...request.payload, errors, showClear: true, clearSearchLink: SEARCH_CUSTOMER_POSTCODE }
 
         return h.view(SEARCH_CUSTOMER_POSTCODE_VIEW, pageData).code(constants.statusCodes.BAD_REQUEST).takeover()
       }
     }
   },
   handler: async (request, h) => {
-    const { payload } = request
-    const { postcode } = payload
+    const { postcode } = request.payload
 
     // An empty search clears the results
     if (!postcode) {

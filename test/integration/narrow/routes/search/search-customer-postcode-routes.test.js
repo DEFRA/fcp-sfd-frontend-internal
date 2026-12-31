@@ -1,6 +1,7 @@
 import { constants } from 'node:http2'
 import { vi, beforeAll, beforeEach, afterAll, describe, test, expect } from 'vitest'
 import '../../../../mocks/setup-server-mocks.js'
+import { customerSearch } from '../../../../../src/dal/queries/customer-search.js'
 
 const { HTTP_STATUS_OK, HTTP_STATUS_BAD_REQUEST, HTTP_STATUS_FOUND } = constants
 
@@ -13,15 +14,38 @@ vi.mock('../../../../../src/dal/connector.js', () => ({
 
 const { createServer } = await import('../../../../../src/server.js')
 
-const buildDalResponse = (names, totalElements) => ({
+// Matches the selection set in the customerSearch query: GraphQL returns every requested field, null when empty
+const buildDalResponse = (names, totalElements, page = 1) => ({
   data: {
     customerSearch: {
       results: names.map((fullName, index) => ({
         crn: `${9876543210 + index}`,
         fullName,
-        address: { line1: 'Ivy Lodge Farm', city: 'LEEDS', postalCode: 'BD23 5QJ' }
+        address: {
+          buildingNumberRange: null,
+          buildingName: null,
+          flatName: null,
+          street: null,
+          city: 'LEEDS',
+          county: null,
+          postalCode: 'BD23 5QJ',
+          country: null,
+          dependentLocality: null,
+          doubleDependentLocality: null,
+          line1: 'Ivy Lodge Farm',
+          line2: null,
+          line3: null,
+          line4: null,
+          line5: null,
+          uprn: null
+        }
       })),
-      pageInfo: { totalElements }
+      pageInfo: {
+        number: page,
+        size: 10,
+        totalPages: Math.ceil(totalElements / 10),
+        totalElements
+      }
     }
   },
   statusCode: HTTP_STATUS_OK,
@@ -67,7 +91,7 @@ describe('search customer postcode routes', () => {
         expect(response.payload).toContain('Amy Roberts')
         expect(response.payload).toContain('href="/search-customer-postcode?page=2&amp;postcode=bd23+5qj"')
         expect(mockDalConnector.query).toHaveBeenCalledWith(
-          expect.any(String),
+          customerSearch,
           { searchString: 'bd23 5qj', searchType: 'CUSTOMER_POSTCODE', pagination: { page: 1, perPage: 10 } },
           'test.user@defra.gov.uk'
         )
@@ -76,7 +100,7 @@ describe('search customer postcode routes', () => {
 
     describe('when page 2 is requested', () => {
       beforeEach(() => {
-        mockDalConnector.query.mockResolvedValue(buildDalResponse(['Zoe Young', 'Zachary Moss'], 12))
+        mockDalConnector.query.mockResolvedValue(buildDalResponse(['Zoe Young', 'Zachary Moss'], 12, 2))
       })
 
       test('it fetches page 2 and links back to page 1', async () => {

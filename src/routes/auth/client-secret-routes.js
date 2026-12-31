@@ -1,7 +1,6 @@
 import { getSignOutUrl } from '../../auth/get-sign-out-url.js'
 import { validateState } from '../../auth/state.js'
 import { verifyToken } from '../../auth/verify-token.js'
-import { config } from '../../config/index.js'
 import { SEARCH_SBI } from '../../constants/search-links.js'
 
 const signIn = {
@@ -36,12 +35,6 @@ const signInOidc = {
     await verifyToken(token)
 
     const { sessionId, roles } = profile
-
-    // TEMPORARY CODE FOR TESTING PURPOSES ONLY - REMOVE WHEN DAL TEST EMAIL FEATURE IS NO LONGER NEEDED
-    // Check if DAL test email feature is enabled
-    if (config.get('featureToggle.useDalTestEmail')) {
-      profile.email = config.get('dalConfig.emailHeader')
-    }
 
     if (!profile.email) {
       // Claim names only - the values identify the user and must not be logged.

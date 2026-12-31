@@ -14,18 +14,11 @@ vi.mock('../../../../src/auth/verify-token.js', () => ({
   verifyToken: vi.fn()
 }))
 
-vi.mock('../../../../src/config/index.js', () => ({
-  config: {
-    get: vi.fn()
-  }
-}))
-
 // Thing under test
 import { clientSecretRoutes } from '../../../../src/routes/auth/client-secret-routes.js'
 import { getSignOutUrl } from '../../../../src/auth/get-sign-out-url.js'
 import { validateState } from '../../../../src/auth/state.js'
 import { verifyToken } from '../../../../src/auth/verify-token.js'
-import { config } from '../../../../src/config/index.js'
 
 const [signIn, signInOidc, signOut, signOutOidc] = clientSecretRoutes
 
@@ -103,10 +96,6 @@ describe('client-secret-routes', () => {
 
     beforeEach(() => {
       vi.clearAllMocks()
-      config.get.mockImplementation((key) => {
-        if (key === 'featureToggle.useDalTestEmail') return false
-        return null
-      })
 
       h = {
         view: vi.fn(),
@@ -198,23 +187,13 @@ describe('client-secret-routes', () => {
       expect(h.redirect).toHaveBeenCalledWith('/search-sbi')
     })
 
-    describe('when DAL test email feature is enabled', () => {
-      beforeEach(() => {
-        config.get.mockImplementation((key) => {
-          if (key === 'featureToggle.useDalTestEmail') return true
-          if (key === 'dalConfig.emailHeader') return 'test@dal.example.com'
-          return null
-        })
-      })
-
-      test('should update profile email with DAL test email', async () => {
+    describe('when the Entra profile has an email', () => {
+      test('should store the Entra profile email unchanged in the session cache', async () => {
         await signInOidc.handler(request, h)
-        expect(request.server.app.cache.set).toHaveBeenCalledWith(
-          'session-123',
-          expect.objectContaining({
-            email: 'test@dal.example.com'
-          })
-        )
+
+        const [, sessionData] = request.server.app.cache.set.mock.calls[0]
+        expect(sessionData.email).toBe('john@example.com')
+        expect(request.auth.credentials.profile.email).toBe('john@example.com')
       })
     })
   })

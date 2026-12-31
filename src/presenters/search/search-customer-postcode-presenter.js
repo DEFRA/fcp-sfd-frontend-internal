@@ -33,8 +33,8 @@ const searchCustomerPostcodePresenter = (data, postcode, page) => {
       SEARCH_CUSTOMER_POSTCODE,
       customers.length,
       'results',
-      { postcode },
-      CUSTOMER_SEARCH_PAGE_SIZE
+      CUSTOMER_SEARCH_PAGE_SIZE,
+      { postcode }
     )
   }
 }

@@ -8,7 +8,6 @@ const SIMPLE_PAGINATOR = 'simple'
 const COMPLEX_START_PAGINATOR = 'start'
 const COMPLEX_MIDDLE_PAGINATOR = 'middle'
 const COMPLEX_END_PAGINATOR = 'end'
-const DEFAULT_PAGE_SIZE = 20
 
 /**
  * This takes the information provided (number of records and selected page number) and uses it to generate the data
@@ -19,9 +18,9 @@ const DEFAULT_PAGE_SIZE = 20
  *
  * `<- Previous 1 ... 6 [7] 8 ... 42 Next ->`
  *
- * The first step is to take the total number of records and divide them by our page size config (currently defaults to
- * 20) to determine how many pages are needed. If only 1 page is required (`numberOfRecords` is less than or equal to
- * 20) no pagination is needed and the presenter doesn't generate the component data.
+ * The first step is to take the total number of records and divide them by the page size passed in to determine how
+ * many pages are needed. If only 1 page is required (`numberOfRecords` is less than or equal to the page size) no
+ * pagination is needed and the presenter doesn't generate the component data.
  *
  * If pagination is needed, the next step is to determine the type. This is because the paginator is expected to behave
  * differently depending on the number of pages and which page is selected.
@@ -102,15 +101,15 @@ const DEFAULT_PAGE_SIZE = 20
  * @param {string} pageNumber - the page number of results selected for viewing
  * @param {string} path - the URL path the paginator should use, for example, `'/search-sbi'`
  * @param {number} numberOfShownItems - The number of items currently being shown (e.g. items on the current page). This
- * is different to the 'default' page size because the last page may have fewer items than the default page size.
+ * is different to the page size because the last page may have fewer items than the page size.
  * @param {string} message - A label appended to the end of the 'Showing x of y' string (e.g. "businesses", "results").
+ * @param {number} pageSize - the number of records shown on each page
  * @param {object} queryArgs - the current query arguments to be added to the pagination links
- * @param {number} [pageSize=20] - the number of records shown on each page
  *
  * @returns {object} if no pagination is needed just the `numberOfPages` is returned else a `component:` property is
  * also included that can be directly passed to the `govukPagination()` in the view.
  */
-const paginationPresenter = (numberOfRecords, pageNumber, path, numberOfShownItems, message, queryArgs = {}, pageSize = DEFAULT_PAGE_SIZE) => {
+const paginationPresenter = (numberOfRecords, pageNumber, path, numberOfShownItems, message, pageSize, queryArgs = {}) => {
   // Round up the number of pages to the nearest whole number as we can't have a fraction of a page
   const numberOfPages = Math.ceil(numberOfRecords / pageSize)
   const builtQueryString = buildQueryString(queryArgs)

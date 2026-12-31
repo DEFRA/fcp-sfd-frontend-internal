@@ -7,16 +7,15 @@ import { paginationPresenter } from '../../../src/presenters/pagination-presente
 describe('Paginator Presenter', () => {
   const path = '/search-sbi'
 
-  // We set the number of records to match the default page size used in these tests (20), so we get the expected number of pages
-  // to pages we expect
   let numberOfRecords
   let queryArgs
   let selectedPage
   let currentAmount
   let message
+  let pageSize
 
   beforeEach(async () => {
-    // Use the default page size (20), as this is what the queries return
+    pageSize = 20
     currentAmount = 20
     message = 'businesses'
   })
@@ -28,7 +27,7 @@ describe('Paginator Presenter', () => {
       })
 
       test('returns just the number of pages calculated (no pagination component returned)', () => {
-        const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+        const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
         expect(result).toMatchObject({
           currentPageNumber: 1,
@@ -38,7 +37,7 @@ describe('Paginator Presenter', () => {
       })
 
       test('returns the "Showing all X <message>" message', () => {
-        const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+        const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
         expect(result.showingMessage).toEqual('Showing all 1 businesses')
       })
@@ -58,7 +57,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -80,7 +79,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 [2]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -108,7 +107,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2  3 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -131,7 +130,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 [2] 3 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -155,7 +154,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 [3]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -184,7 +183,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -208,7 +207,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 [2] 3 4 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -233,7 +232,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 [4]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -263,7 +262,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 5 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -288,7 +287,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 [3] 4 5 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -314,7 +313,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 4 [5]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -345,7 +344,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 5 6 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -371,7 +370,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 [3] 4 5 6 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -398,7 +397,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 4 5 [6]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -430,7 +429,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 5 6 7 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -457,7 +456,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 [4] 5 6 7 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -485,7 +484,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 4 5 6 [7]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -518,7 +517,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 5 .. 8 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -545,7 +544,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 [4] 5 .. 8 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -573,7 +572,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 4 [5] 6 7 8 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -601,7 +600,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 4 5 6 7 [8]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -634,7 +633,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 5 .. 9 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -661,7 +660,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 [4] 5 .. 9 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -689,7 +688,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 4 [5] 6 .. 9 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -717,7 +716,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 5 [6] 7 8 9 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -745,7 +744,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 5 6 7 8 [9]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -778,7 +777,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 5 .. 100 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -805,7 +804,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 [4] 5 .. 100 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -833,7 +832,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 48 [49] 50 .. 100 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -861,7 +860,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 96 [97] 98 99 100 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -890,7 +889,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 96 97 98 99 [100]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -912,7 +911,7 @@ describe('Paginator Presenter', () => {
 
           describe('when "numberOfShownItems" is less than the default page size', () => {
             test('returns the "Showing 3 to 4975 businesses"', () => {
-              const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message)
+              const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
               expect(result.showingMessage).toEqual('Showing 1981 to 1983 of 1995 businesses')
             })
@@ -936,7 +935,7 @@ describe('Paginator Presenter', () => {
         })
 
         test('encodes special characters correctly', () => {
-          const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+          const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
           expect(result.component.previous.href).toEqual('/search-sbi?page=99&name=Mr+T')
         })
@@ -953,7 +952,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -983,7 +982,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 [2]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1019,7 +1018,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2  3 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1053,7 +1052,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 [2] 3 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1090,7 +1089,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 [3]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1130,7 +1129,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1168,7 +1167,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 [2] 3 4 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1209,7 +1208,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 [4]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1253,7 +1252,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 5 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1295,7 +1294,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 [3] 4 5 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1340,7 +1339,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 4 [5]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1388,7 +1387,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 5 6 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1434,7 +1433,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 [3] 4 5 6 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1483,7 +1482,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 4 5 [6]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1535,7 +1534,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 5 6 7 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1585,7 +1584,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 [4] 5 6 7 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1638,7 +1637,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 4 5 6 [7]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1694,7 +1693,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 5 .. 8 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1741,7 +1740,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 [4] 5 .. 8 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1791,7 +1790,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 4 [5] 6 7 8 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1841,7 +1840,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 4 5 6 7 [8]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1894,7 +1893,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 5 .. 9 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1941,7 +1940,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 [4] 5 .. 9 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -1991,7 +1990,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 4 [5] 6 .. 9 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -2038,7 +2037,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 5 [6] 7 8 9 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -2088,7 +2087,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 5 6 7 8 [9]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -2141,7 +2140,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns [1] 2 3 4 5 .. 100 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -2188,7 +2187,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 2 3 [4] 5 .. 100 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -2238,7 +2237,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 48 [49] 50 .. 100 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -2285,7 +2284,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 96 [97] 98 99 100 Next ->', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -2335,7 +2334,7 @@ describe('Paginator Presenter', () => {
           })
 
           test('returns <- Previous 1 .. 96 97 98 99 [100]', () => {
-            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, queryArgs)
+            const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize, queryArgs)
 
             expect(result).toMatchObject({
               currentPageNumber: selectedPage,
@@ -2379,18 +2378,17 @@ describe('Paginator Presenter', () => {
     })
   })
 
-  describe('when a page size is given', () => {
-    const pageSize = 10
-
+  describe('when the page size is 10', () => {
     describe('and the records fit on one page', () => {
       beforeEach(() => {
+        pageSize = 10
         numberOfRecords = 10
         selectedPage = 1
         currentAmount = 10
       })
 
       test('returns no pagination component', () => {
-        const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, {}, pageSize)
+        const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
         expect(result.numberOfPages).toEqual(1)
         expect(result.component).toBeUndefined()
@@ -2399,13 +2397,14 @@ describe('Paginator Presenter', () => {
 
     describe('and the records need more than one page', () => {
       beforeEach(() => {
+        pageSize = 10
         numberOfRecords = 25
         selectedPage = 2
         currentAmount = 10
       })
 
       test('returns the number of pages, range and links using that page size', () => {
-        const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, {}, pageSize)
+        const result = paginationPresenter(numberOfRecords, selectedPage, path, currentAmount, message, pageSize)
 
         expect(result).toMatchObject({
           currentPageNumber: 2,
